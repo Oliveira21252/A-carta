@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas para o seu coração — três cartas de autocuidado e reflexão</title>
+<meta name="description" content="Três cartas interativas de autocuidado e reflexão — o jardineiro, o espelho e a versão que ainda não nasceu — com música suave, perguntas para o coração e acolhimento feito sob medida para o que você sente.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fdfaf4; --bg2:#f6f1e7;
+  --card:#fffdf9;
+  --ink:#5b5348; --ink-strong:#46403a; --ink-soft:#8a8175;
+  --sage:#7fa383; --sage-deep:#5f8467; --sage-soft:#eef4ea;
+  --rose:#c98f86; --rose-soft:#f7ece7;
+  --gold:#d9b46a; --gold-soft:#faf3e3;
+  --shadow:0 18px 40px -18px rgba(90,80,60,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -50px, rgba(143,181,145,.16), transparent 60%),
+    radial-gradient(900px 520px at -120px 28%, rgba(201,143,134,.13), transparent 55%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(217,180,106,.12), transparent 60%),
+    linear-gradient(180deg,#fdfaf4 0%,#f8f4ec 55%,#f3eee2 100%);
+  background-attachment:fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+::selection{background:#dfe9d8; color:#3f5a44}
+
+/* ---------- camada de pétalas flutuantes ---------- */
+.bg-layer{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.bgfloat{position:absolute; animation:drift 9s ease-in-out infinite alternate}
+
+/* ---------- herói ---------- */
+.hero{padding:clamp(3.2rem,9vh,5.5rem) 1.25rem .6rem; text-align:center; position:relative; z-index:2}
+.kicker{font-size:.78rem; letter-spacing:.34em; text-transform:uppercase; color:var(--sage-deep); font-weight:800; margin-bottom:1.2rem}
+h1{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-weight:600; color:var(--ink-strong);
+   font-size:clamp(2.1rem,1.35rem + 3.6vw,3.6rem); line-height:1.16; max-width:840px; margin:0 auto .9rem}
+.hero-emoji{display:inline-block; animation:pulse 3.4s ease-in-out infinite; filter:drop-shadow(0 10px 18px rgba(190,120,120,.3))}
+.hero-sub{font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+  font-size:clamp(1.08rem,.95rem + .7vw,1.32rem); color:var(--ink-soft); max-width:600px; margin:0 auto 1.8rem; line-height:1.7}
+/* ---------- ícone de som (toca automático; ícone para desligar) ---------- */
+#soundBtn{
+  position:fixed; top:1rem; right:1rem; width:52px; height:52px; border-radius:50%;
+  background:rgba(255,253,249,.88); border:1px solid #eee3d0; font-size:1.4rem; line-height:1;
+  cursor:pointer; box-shadow:0 10px 26px -10px rgba(90,80,60,.45); transition:.3s; z-index:70;
+}
+#soundBtn:hover{transform:scale(1.08)}
+#soundBtn.muted{animation:pulse 2.8s ease-in-out infinite}
+#soundHint{
+  position:fixed; top:1.2rem; right:4.6rem; max-width:56vw; text-align:right;
+  background:rgba(255,253,249,.94); border:1px solid #eee3d0; color:#7c7466;
+  font-size:.78rem; font-weight:700; line-height:1.35; padding:.5rem .9rem; border-radius:16px;
+  box-shadow:0 10px 26px -10px rgba(90,80,60,.45); opacity:0; pointer-events:none;
+  transition:opacity .6s; z-index:69;
+}
+#soundHint.show{opacity:1}
+.scroll-hint{margin-top:2.6rem; color:var(--ink-soft); font-size:.85rem; animation:bob 2.3s ease-in-out infinite}
+
+/* ---------- carta ---------- */
+main{position:relative; z-index:2}
+.wrap{max-width:780px; margin:0 auto; padding:0 1.25rem}
+.letter-card{
+  background:var(--card); border-radius:32px; box-shadow:var(--shadow); border:1px solid #f0e9db;
+  padding:clamp(1.8rem,5vw,3.4rem); margin-top:2.2rem;
+}
+.flourish{text-align:center; color:#cdbf9f; font-size:1.4rem; margin-bottom:1.4rem; letter-spacing:.4em; user-select:none}
+.passage{display:grid; grid-template-columns:66px 1fr; gap:.3rem 1.05rem; margin:1.55rem 0; align-items:start}
+.passage p{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.16rem,1.02rem + .72vw,1.35rem); line-height:1.92; color:#575044;
+}
+.p-emoji{
+  font-size:2.05rem; line-height:1.15; text-align:center; padding-top:.3rem; cursor:pointer; user-select:none;
+  filter:drop-shadow(0 8px 12px rgba(150,120,90,.28));
+  transition:opacity .8s ease, transform .8s cubic-bezier(.34,1.56,.64,1);
+}
+.p-emoji:hover{transform:scale(1.18)}
+.emoji-core{display:inline-block; animation:floatBreath 6s ease-in-out infinite}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease}
+.reveal.visible{opacity:1; transform:none}
+.reveal:not(.visible) .p-emoji{opacity:0; transform:scale(.3) rotate(-22deg)}
+.dropcap p::first-letter{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; color:var(--sage-deep);
+  font-size:3.3em; float:left; line-height:.78; padding:.06em .14em 0 0;
+}
+.dialogue{background:var(--sage-soft); border-left:3px solid #a9c4a4; border-radius:6px 22px 22px 6px; padding:1.05rem 1.3rem}
+.dialogue p{color:#4f6b52; font-weight:600; font-style:italic}
+.bigquote{background:var(--rose-soft); border-left:3px solid #d3a397; border-radius:6px 22px 22px 6px; padding:1.15rem 1.35rem}
+.bigquote p{color:#8a5d52; font-weight:600; font-style:italic; font-size:1.08em}
+.final-block{
+  background:linear-gradient(135deg,#faf3e0,#f6ecdb); border:1px solid #ecd9b4; border-radius:22px;
+  padding:1.5rem 1.6rem; text-align:center; margin-top:2rem;
+}
+.final-block p{color:#7a6440; font-weight:600}
+.orn{text-align:center; color:#cdbf9f; letter-spacing:.75em; margin:2.1rem 0 1.6rem; font-size:.95rem; user-select:none}
+
+/* ---------- reflexão ---------- */
+.reflection{margin-top:2.6rem}
+.reflection h2{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-align:center;
+  font-size:clamp(1.6rem,1.2rem + 1.6vw,2.3rem); color:#6b5a44; margin:0 0 1.6rem; line-height:1.3;
+}
+
+/* ---------- jardim das perguntas ---------- */
+.jardim-card{
+  background:linear-gradient(150deg,#f2f7ee 0%,#fbf4e8 100%); border:1px solid #e4ddc9; border-radius:32px;
+  padding:clamp(1.8rem,5vw,3rem); text-align:center; box-shadow:var(--shadow); margin-top:2.6rem;
+}
+.jardim-card h2{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:600;
+  font-size:clamp(1.7rem,1.25rem + 1.7vw,2.45rem); color:#55684f; margin-bottom:.9rem;
+}
+.jardim-card .lead{font-size:1.02rem; color:#6f6a5a; max-width:620px; margin:0 auto 1.6rem; line-height:1.8}
+.btn{
+  font-family:'Nunito',sans-serif; font-weight:800; border:none; cursor:pointer; border-radius:999px;
+  padding:.95rem 1.7rem; font-size:1rem; transition:.28s; letter-spacing:.01em;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#8fb591,#5f8467); color:#fff; box-shadow:0 14px 30px -12px rgba(95,132,103,.7)}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(95,132,103,.8)}
+.btn-primary:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.btn-ghost{background:#efe9db; color:#6b6250}
+.btn-ghost:hover{background:#e7dfcb}
+.btn:focus-visible, #soundBtn:focus-visible, .x:focus-visible{outline:3px solid #b9d4b4; outline-offset:2px}
+.garden{margin-top:2rem; padding-top:1.5rem; border-top:1px dashed #d5cbb2}
+.garden-label{font-size:.92rem; color:#8a8171}
+.garden-flowers{display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:.8rem; font-size:1.6rem; min-height:2rem}
+.garden-flowers .flower{display:inline-block; animation:popIn .65s cubic-bezier(.34,1.56,.64,1) both; filter:drop-shadow(0 6px 8px rgba(150,120,90,.25))}
+
+/* ---------- cartões de resposta ---------- */
+.responses{margin-top:2.4rem; display:flex; flex-direction:column; gap:1.5rem}
+.resp-title{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-align:center;
+  font-size:clamp(1.4rem,1.1rem + 1.2vw,1.9rem); color:#6b5a44; margin:0 0 .4rem;
+}
+.response-card{
+  background:var(--card); border-radius:26px; border:1px solid #efe7d7; box-shadow:var(--shadow);
+  padding:clamp(1.4rem,4vw,2.2rem); border-left:5px solid var(--sage);
+}
+.response-card.neg{border-left-color:#cf948a}
+.response-card.pos{border-left-color:#d9b46a}
+.response-card.neu{border-left-color:#9fb0bd}
+.tag{display:inline-block; font-size:.85rem; font-weight:800; padding:.5rem 1rem; border-radius:999px; line-height:1.4}
+.neg .tag{background:#f7e8e4; color:#a15c50}
+.pos .tag{background:#f6efdd; color:#97783a}
+.neu .tag{background:#e9eef2; color:#5c7285}
+.your-words{
+  margin-top:1.15rem; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+  font-size:1.12rem; color:#6e675b; background:#faf6ec; border-radius:16px; padding:1rem 1.15rem; line-height:1.7;
+}
+.q-ref{margin-top:.85rem; font-size:.9rem; color:#8a8175; line-height:1.65}
+.section-h{font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; color:#55684f; margin:1.5rem 0 .6rem}
+.response-card ul{list-style:none}
+.response-card li{position:relative; padding-left:1.5rem; margin:.5rem 0; line-height:1.68; font-size:.98rem; color:#5b544a}
+.response-card li::before{content:'❀'; position:absolute; left:0; top:0; color:#8aa98a}
+.body-p{line-height:1.8; font-size:1rem; color:#5b544a}
+.emotion-note{margin-top:.85rem; font-size:.95rem; color:#7c6f5e; background:#f6f1e6; border-radius:14px; padding:.85rem 1.05rem; line-height:1.7}
+.echo-note{margin-top:.7rem; font-size:.9rem; color:#98917f; font-style:italic; line-height:1.65}
+.final-quote{
+  margin-top:1.5rem; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+  font-size:1.24rem; line-height:1.72; color:#7a6440;
+  background:linear-gradient(135deg,#faf3e0,#f7eedd); border-left:3px solid var(--gold);
+  border-radius:6px 18px 18px 6px; padding:1.2rem 1.4rem;
+}
+.ask-more{margin-top:1.8rem; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:1.18rem; color:#7c7466}
+.resp-actions{margin-top:1rem; display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center}
+.stagger{animation:fadeUp .8s both; animation-delay:calc(var(--i,0)*150ms)}
+
+/* ---------- cabeçalhos das cartas + capítulos ---------- */
+.letter-head{text-align:center;margin:0 0 1.6rem}
+.letter-head .lh-kicker{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage-deep);font-weight:800;margin-bottom:.7rem}
+.letter-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.9rem,1.35rem + 2.2vw,2.7rem);color:var(--ink-strong);line-height:1.22;margin:.4rem auto .7rem;max-width:640px}
+.letter-head .lh-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--ink-soft);font-size:clamp(1.05rem,.95rem + .5vw,1.22rem);line-height:1.7;max-width:560px;margin:0 auto}
+.chapter{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;text-align:center;font-size:clamp(1.45rem,1.1rem + 1.5vw,2.05rem);color:#6b5a44;line-height:1.3;margin:2.4rem 0 .6rem}
+/* ---------- páginas (roteador) ---------- */
+.view{display:none}
+.view.active{display:block;animation:viewIn .55s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.back-link{display:inline-flex;align-items:center;gap:.45rem;margin:1.7rem 0 .2rem;background:rgba(255,253,249,.82);
+  border:1px solid #e7dfcb;border-radius:999px;padding:.5rem 1.05rem;font-weight:800;font-size:.86rem;
+  color:var(--sage-deep);text-decoration:none;transition:.25s;font-family:'Nunito',sans-serif}
+.back-link:hover{background:#fffdf9;transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(90,80,60,.45)}
+
+/* ---------- escolha das cartas no herói ---------- */
+.letters-nav{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.lnav{display:block;background:var(--card);border:1px solid #f0e9db;border-radius:26px;box-shadow:var(--shadow);
+  padding:1.5rem 1.5rem 1.3rem;width:min(330px,100%);text-align:center;color:var(--ink);text-decoration:none;transition:.3s}
+.lnav:hover{transform:translateY(-5px);box-shadow:0 24px 44px -18px rgba(90,80,60,.35)}
+.lnav .ln-icon{display:flex;justify-content:center;margin-bottom:.35rem}
+.lnav .ln-icon svg{width:56px;height:56px;filter:drop-shadow(0 10px 14px rgba(150,120,90,.3))}
+.lnav .ln-icon svg .breathe{animation:floatBreath 6s ease-in-out infinite;transform-origin:center}
+.lnav h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--ink-strong);margin:.5rem 0 .4rem}
+.lnav p{font-size:.9rem;color:var(--ink-soft);line-height:1.65}
+.lnav .ln-go{display:inline-block;margin-top:.75rem;font-weight:800;color:var(--sage-deep);font-size:.86rem;letter-spacing:.04em}
+
+/* ---------- contador discreto: presente em todas as páginas ---------- */
+.counter-strip{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
+  margin:2.6rem auto 0;font-size:.82rem;color:#a39a89;line-height:1.6;letter-spacing:.02em}
+.counter-strip .cs-text strong{font-weight:800;color:#8a7364}
+#likeBtn{display:inline-flex;align-items:center;gap:.42rem;background:rgba(255,253,249,.85);
+  border:1px solid #eee3d0;border-radius:999px;padding:.3rem .85rem;font-family:'Nunito',sans-serif;
+  font-size:.8rem;font-weight:800;color:#a3938a;cursor:pointer;transition:.28s;line-height:1.4}
+#likeBtn svg{width:13px;height:13px;fill:#c9b8ab;transition:.28s}
+#likeBtn:hover{transform:translateY(-1px);border-color:#dccdb9;color:#9c867c}
+#likeBtn:hover svg{fill:#cf948a}
+#likeBtn.liked{color:#b3796f;border-color:#e3c2b8;background:#fbf1ec}
+#likeBtn.liked svg{fill:#c98f86;animation:heartbeat 2.6s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}54%{transform:scale(1.1)}}
+
+/* ---------- rodapé ---------- */
+footer{text-align:center; padding:3.2rem 1rem 2.6rem; color:#97907f; font-size:.9rem; position:relative; z-index:2; line-height:1.8}
+footer .f-serif{font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:1.2rem; color:#7c7466}
+
+/* ---------- modais ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(74,64,52,.52); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+  display:none; align-items:center; justify-content:center; z-index:60; padding:1.2rem;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--card); border-radius:30px; max-width:640px; width:100%; max-height:88vh; overflow:auto;
+  padding:clamp(1.6rem,4vw,2.6rem); box-shadow:0 30px 80px -20px rgba(60,50,40,.5);
+  animation:popIn .42s cubic-bezier(.34,1.56,.64,1) both; position:relative; text-align:center;
+}
+.modal .x{
+  position:absolute; top:.9rem; right:1rem; background:#f1ebdf; border:none; width:2.3rem; height:2.3rem;
+  border-radius:50%; font-size:1.05rem; color:#8a8171; cursor:pointer; transition:.25s; line-height:1;
+}
+.modal .x:hover{background:#e8e0cf; transform:rotate(90deg)}
+.q-kicker{font-size:.76rem; letter-spacing:.3em; text-transform:uppercase; color:#8aa98a; font-weight:800; margin-bottom:1rem}
+.q-emoji{font-size:3.1rem; display:inline-block; animation:floatBreath 5s ease-in-out infinite; margin-bottom:.9rem;
+  filter:drop-shadow(0 10px 14px rgba(150,120,90,.3))}
+.q-text{font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.35rem,1.05rem + 1.3vw,1.8rem);
+  line-height:1.55; color:#46403a; font-weight:600; margin-bottom:1rem}
+.q-hint{font-size:.92rem; color:#8a8171; font-style:italic; margin-bottom:1.6rem; line-height:1.7}
+.btn-row{display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap}
+.f-title{font-family:'Cormorant Garamond',Georgia,serif; font-weight:600;
+  font-size:clamp(1.5rem,1.15rem + 1.5vw,2.05rem); color:#46403a; margin-bottom:.6rem}
+.f-sub{font-size:.97rem; color:#8a8171; line-height:1.75; max-width:460px; margin:0 auto 1.3rem}
+#feelingInput{
+  width:100%; min-height:150px; resize:vertical; border:1.5px solid #e3dac7; border-radius:18px;
+  padding:1rem 1.15rem; font-family:'Nunito',sans-serif; font-size:1rem; color:var(--ink);
+  background:#fffefb; line-height:1.7; outline:none; transition:.25s;
+}
+#feelingInput:focus{border-color:#9dbd97; box-shadow:0 0 0 4px rgba(143,181,145,.16)}
+#feelingInput.shake{animation:shake .45s}
+.counter{font-size:.78rem; color:#a39a89; margin:.5rem 0 1.1rem; text-align:right}
+.link-rever{
+  background:none; border:none; color:#8aa98a; font-weight:800; cursor:pointer; font-size:.9rem;
+  text-decoration:underline dotted; margin-top:1.15rem; font-family:'Nunito',sans-serif;
+}
+
+/* ---------- partículas de flores ao clicar ---------- */
+.burst{position:fixed; z-index:90; pointer-events:none; animation:burst 1.05s ease-out forwards}
+
+/* ---------- animações ---------- */
+@keyframes floatBreath{0%,100%{transform:translateY(0) scale(1) rotate(-4deg)}50%{transform:translateY(-7px) scale(1.09) rotate(5deg)}}
+@keyframes drift{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-28px) rotate(10deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes popIn{from{opacity:0; transform:scale(.82)}to{opacity:1; transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.5); opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25); opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* ---------- responsividade ---------- */
+@media (max-width:640px){
+  .passage{grid-template-columns:1fr; gap:.15rem}
+  .p-emoji{text-align:left; font-size:1.65rem; padding-top:0; padding-bottom:.15rem}
+  .letter-card{border-radius:24px}
+  .kicker{letter-spacing:.26em}
+  .btn{width:100%; max-width:340px}
+  .btn-row{flex-direction:column; align-items:center}
+  .resp-actions{flex-direction:column; align-items:center}
+  .resp-actions .btn{width:100%; max-width:340px}
+  .counter{text-align:left}
+}
+@media (max-width:380px){
+  .wrap{padding:0 .9rem}
+  .hero{padding-top:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .reveal{opacity:1; transform:none}
+  .reveal:not(.visible) .p-emoji{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== PÁGINA INICIAL: AS TRÊS CARTAS ======== -->
+<section class="view active" id="view-home" data-route="home">
+<header class="hero">
+  <p class="kicker">três cartas para quem precisa de um abrigo 🕯️</p>
+  <h1>Cartas para o seu coração <span class="hero-emoji">💌</span></h1>
+  <p class="hero-sub">Aqui moram três cartas interativas: a de um jardineiro que cuidava de todos e se esquecia de si, a de um espelho que ensinou dois amigos a se enxergarem de verdade — e a de uma versão sua que ainda espera a coragem de nascer. Cada carta é uma página só sua: escolha por onde começar.</p>
+  <div class="letters-nav">
+    <a class="lnav" href="#/jardineiro">
+      <span class="ln-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 27v17" stroke="#5f8467" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M24 39c-6.5.6-10.5-2-12-7.5 6.5-.8 10.8 2 12 7.5Z" fill="#7fa383"/><path d="M24 35c5.5.4 9-1.6 10.5-6-5-.8-9 1-10.5 6Z" fill="#a9c4a4"/><circle cx="24" cy="16.5" r="7" fill="#c98f86"/><circle cx="24" cy="16.5" r="4.2" fill="#b3796f" opacity=".55"/><path d="M15.5 14.5c-2.8-2.6-2.6-5.8.5-8 1.4 2.8 1.2 5.4-.5 8Z" fill="#c98f86" opacity=".85"/><path d="M32.5 14.5c2.8-2.6 2.6-5.8-.5-8-1.4 2.8-1.2 5.4.5 8Z" fill="#c98f86" opacity=".85"/></svg></span>
+      <h3>A Carta do Jardineiro</h3>
+      <p>para quem cuida de todos e às vezes se esquece de si</p>
+      <span class="ln-go">ler a carta →</span>
+    </a>
+    <a class="lnav" href="#/espelho">
+      <span class="ln-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="23" cy="16.5" rx="12.5" ry="13.5" fill="#eef4ea" stroke="#5f8467" stroke-width="2.2"/><ellipse cx="23" cy="16.5" rx="8.8" ry="9.8" fill="#f7faf3" stroke="#a9c4a4" stroke-width="1.2"/><path d="M18 9c-2.5 1.9-3.7 4.3-3.6 7.3" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".9"/><path d="M20.5 30v2.8" stroke="#5f8467" stroke-width="2.4" stroke-linecap="round"/><rect x="20.6" y="31.5" width="5.8" height="12.5" rx="2.9" fill="#c98f86"/><path d="M34.5 3.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1Z" fill="#d9b46a"/></svg></span>
+      <h3>A Carta do Espelho</h3>
+      <p>para quem se pergunta quem é além das opiniões dos outros</p>
+      <span class="ln-go">ler a carta →</span>
+    </a>
+    <a class="lnav" href="#/versao">
+      <span class="ln-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42.5V21.5" stroke="#5f8467" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M24 26.5C15.5 26.5 10.5 21 10 12.5c8.5 1 13.5 5.5 14 14Z" fill="#7fa383"/><path d="M24 21.5c7.5-.8 11.5-4.8 12-11.5-7.5.8-11.5 4.8-12 11.5Z" fill="#5f8467"/><path d="M13.5 43.5c3.2-2.6 6.8-4 10.5-4s7.3 1.4 10.5 4" stroke="#8a7364" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/></svg></span>
+      <h3>A Carta da Nova Versão</h3>
+      <p>para quem se perdeu tentando ser aquilo que os outros esperavam</p>
+      <span class="ln-go">ler a carta →</span>
+    </a>
+  </div>
+  <div class="scroll-hint">toque em uma carta para começar ✨</div>
+</header>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- ======== PÁGINA DA CARTA DO JARDINEIRO ======== -->
+    <section class="view" id="view-jardineiro" data-route="jardineiro">
+      <a class="back-link" href="#/">← todas as cartas</a>
+
+      <section class="letter-card" id="carta-jardineiro" aria-label="Carta do jardineiro">
+      <div class="letter-head">
+        <p class="lh-kicker">carta nº 1 · para quem cuida de todos 🌹</p>
+        <h2>O jardineiro que queria fazer todos florescerem</h2>
+        <p class="lh-sub">Encontre um cantinho tranquilo, respire fundo e permita-se sentir. Esta carta foi escrita pensando em você que sempre cuida dos outros — e que também merece ser cuidada.</p>
+      </div>
+      <div class="flourish">❦ ❀ ❦</div>
+
+      <div class="passage dropcap reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌱</span></span>
+        <p>Havia uma vez um jardineiro que era conhecido por fazer os jardins mais bonitos do reino. Suas mãos tinham o dom de transformar sementes em flores, galhos secos em árvores frondosas e pequenos canteiros em verdadeiros paraísos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌸</span></span>
+        <p>Todos o procuravam quando precisavam de beleza, carinho ou esperança. Ele sabia exatamente quando regar, quando podar, quando oferecer sombra e quando deixar o sol tocar cada pétala.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🥀</span></span>
+        <p>Mas havia algo que ninguém sabia: o jardim que ele cuidava com tanto amor estava florescendo, enquanto o seu próprio coração estava secando.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌤️</span></span>
+        <p>Certa manhã, uma menina lhe perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌷</span></span>
+        <p>— Jardineiro, como você consegue fazer tantas pessoas felizes, mesmo quando ninguém parece perceber que você também precisa de cuidado?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">😔</span></span>
+        <p>Ele sorriu, mas seus olhos estavam cansados.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🍂</span></span>
+        <p>— Talvez porque eu tenha aprendido a cuidar da tristeza dos outros para não precisar olhar para a minha.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🍃</span></span>
+        <p>A menina ficou em silêncio por alguns instantes e depois perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">💐</span></span>
+        <p>— Mas me diga uma coisa: como você consegue oferecer flores se dentro de você já não existe primavera?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">💔</span></span>
+        <p>Aquelas palavras atravessaram o coração do jardineiro.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌙</span></span>
+        <p>Naquela noite, ele caminhou sozinho pelo jardim. Percebeu que conhecia a sede de cada planta, a necessidade de cada flor e até o tempo de cada broto, mas havia muito tempo que não perguntava a si mesmo do que precisava.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌓</span></span>
+        <p>Ele cuidava de todos, mas havia esquecido de si.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">😢</span></span>
+        <p>Então, pela primeira vez em muitos anos, sentou-se no chão, chorou e deixou de fingir que estava tudo bem.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌼</span></span>
+        <p>No dia seguinte, decidiu plantar uma pequena flor só para si. Não para presentear alguém, não para receber elogios, não para provar que ainda era capaz de fazer algo bonito. Plantou simplesmente porque também merecia contemplar a beleza.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">✨</span></span>
+        <p>E, enquanto cuidava daquela pequena flor, compreendeu algo que mudou sua vida:</p>
+      </div>
+
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">💫</span></span>
+        <p>Não é preciso estar completamente feliz para fazer alguém feliz. Mas não se pode passar a vida inteira distribuindo felicidade e abandonando a própria alma.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🏡</span></span>
+        <p>Porque quem vive sendo abrigo também precisa de um lugar para descansar. Quem vive enxugando lágrimas também precisa de alguém que enxugue as suas. E quem vive sendo luz na vida dos outros não deveria precisar apagar a própria luz para iluminar o caminho de alguém.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">💧</span></span>
+        <p>O jardineiro continuou cuidando dos jardins, mas nunca mais se esqueceu de regar o seu.</p>
+      </div>
+
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌻</span></span>
+        <p>E aprendeu que o amor mais bonito não é aquele em que nos sacrificamos até desaparecer, mas aquele em que conseguimos florescer ao lado de quem amamos.</p>
+      </div>
+    </section>
+
+    <!-- ======== REFLEXÃO ======== -->
+    <section class="reflection" aria-label="Reflexão final da carta">
+      <h2>💭 Uma reflexão para guardar no coração...</h2>
+      <div class="letter-card">
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🌓</span></span>
+          <p>Como você pode querer ensinar alguém a sorrir se nunca permite que alguém conheça suas lágrimas?</p>
+        </div>
+        <div class="orn">❀ ❀ ❀</div>
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🕊️</span></span>
+          <p>Como pode oferecer paz se vive em guerra consigo mesmo?</p>
+        </div>
+        <div class="orn">❀ ❀ ❀</div>
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">⚓</span></span>
+          <p>Como pode ser o porto seguro de todos se não encontra um porto onde também possa ancorar?</p>
+        </div>
+        <div class="orn">❀ ❀ ❀</div>
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">💗</span></span>
+          <p>Talvez a felicidade não seja uma condição obrigatória para fazer alguém feliz. Às vezes, um coração machucado ainda consegue oferecer amor verdadeiro.</p>
+        </div>
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">⚖️</span></span>
+          <p>Mas existe uma diferença enorme entre compartilhar amor mesmo estando triste e destruir-se tentando salvar a felicidade de todos.</p>
+        </div>
+        <div class="passage reveal">
+          <span class="p-emoji" title="clique em mim 🌸"><span class="emoji-core">🤲</span></span>
+          <p>Nunca se esqueça: você também é alguém que precisa de cuidado. Você também merece atenção, carinho, compreensão e reciprocidade.</p>
+        </div>
+        <div class="final-block reveal">
+          <p>🌷 Não faça da felicidade dos outros o motivo pelo qual você se esquece de existir. Afinal, você não nasceu apenas para ser primavera na vida de alguém. Você também merece florescer. ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== JARDIM DO JARDINEIRO ======== -->
+    <section class="jardim-card" id="jardim-jardineiro" aria-label="Perguntas da carta do jardineiro">
+      <h2>🌸 O jardim do jardineiro</h2>
+      <p class="lead">Antes de seguir para a próxima carta, que tal uma pausa? Aqui estão guardadas <strong>25 perguntas de profundidade</strong> — sobre autocuidado, cansaço e a arte de não se esquecer de si. Uma delas florescerá para você de forma aleatória. Depois de fechá-la, um espaço se abre para você escrever o que sentiu — e a terra responde com um acolhimento feito sob medida para o seu momento. 🌿</p>
+      <button class="btn btn-primary ask-btn" data-pool="jardineiro">🌿 Quero uma pergunta do jardineiro</button>
+    </section>
+
+      <div class="garden-slot"></div>
+    </section>
+
+    <!-- ======== PÁGINA DA CARTA DO ESPELHO ======== -->
+    <section class="view" id="view-espelho" data-route="espelho">
+      <a class="back-link" href="#/">← todas as cartas</a>
+
+      <section class="letter-card" id="carta-espelho" aria-label="Carta do espelho">
+      <div class="letter-head">
+        <p class="lh-kicker">carta nº 2 · para quem se pergunta quem é 🌓</p>
+        <h2>O espelho e o reflexo que inventamos</h2>
+        <p class="lh-sub">Uma parábola sobre fugir, encontrar-se e descobrir que nem tudo aquilo que vemos representa quem realmente somos.</p>
+      </div>
+      <div class="flourish">❦ ❀ ❦</div>
+
+      <div class="passage dropcap reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🏘️</span></span>
+        <p>Havia uma pequena cidade onde as pessoas tinham o costume de olhar para os outros antes de olhar para si mesmas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌆</span></span>
+        <p>Era uma cidade bonita, cheia de ruas antigas, árvores que pareciam guardar histórias e janelas que, ao entardecer, refletiam a luz do sol como pequenos pedaços de ouro. Mas havia algo curioso naquele lugar: quase todas as casas tinham espelhos, e quase todos os moradores acreditavam conhecer a própria imagem.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌫️</span></span>
+        <p>O problema é que poucos conheciam a si mesmos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👥</span></span>
+        <p>Naquela cidade viviam dois amigos, Clara e Miguel. Eram pessoas diferentes, mas compartilhavam uma inquietação em comum: ambos sentiam que a vida, em algum momento, havia se tornado uma sequência de compromissos, expectativas e personagens que precisavam interpretar.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🕊️</span></span>
+        <p>Clara era conhecida por sua serenidade. Tinha sempre uma palavra gentil, um sorriso no rosto e uma maneira delicada de enxergar as dificuldades. As pessoas diziam que ela era forte, equilibrada e que dificilmente alguma coisa conseguia abalá-la.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔍</span></span>
+        <p>Miguel, por outro lado, era conhecido por questionar tudo. Não aceitava respostas prontas, desconfiava das aparências e tinha o hábito de enxergar contradições onde os outros encontravam certezas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🛤️</span></span>
+        <p>Certa tarde, os dois caminhavam por uma estrada cercada de árvores. O céu estava carregado, o vento soprava devagar e havia algo de melancólico naquele silêncio.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Até que Clara interrompeu os passos, olhou para Miguel e fez uma pergunta aparentemente simples:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧳</span></span>
+        <p>— Se tivéssemos de fugir agora para qualquer lugar, para onde me levarias?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🙂</span></span>
+        <p>Miguel sorriu discretamente.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌍</span></span>
+        <p>— Para um lugar onde ninguém nos conhecesse.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>Clara perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🍃</span></span>
+        <p>— Por quê?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🎭</span></span>
+        <p>— Porque lá ninguém teria uma opinião formada sobre nós. Não precisariamos explicar nossas escolhas, defender nossas histórias ou sustentar imagens que outras pessoas construíram a nosso respeito.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌙</span></span>
+        <p>Clara permaneceu em silêncio por alguns segundos.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🚪</span></span>
+        <p>— Então você quer fugir das pessoas?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Miguel respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>— Talvez eu queira fugir das versões que elas criaram de nós.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💫</span></span>
+        <p>Ela sorriu, mas havia uma inquietação em seus olhos.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>— E se o problema não estiver nas pessoas? E se estivermos fugindo daquilo que enxergamos quando estamos diante delas?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🐾</span></span>
+        <p>Miguel diminuiu o passo.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌀</span></span>
+        <p>— Como assim?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🏚️</span></span>
+        <p>Clara apontou para uma antiga construção abandonada no final da estrada.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🕯️</span></span>
+        <p>— Venha. Acho que tenho uma história para lhe mostrar.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">O lugar onde os espelhos moravam</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🗝️</span></span>
+        <p>A construção era uma antiga hospedaria que havia pertencido a um homem chamado Augusto. Diziam que ele colecionava espelhos de todos os tamanhos, formatos e origens.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Havia espelhos venezianos, espelhos de madeira, espelhos pequenos, enormes, alguns tão antigos que suas superfícies já apresentavam manchas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💡</span></span>
+        <p>Mas Augusto tinha uma peculiaridade: não colecionava espelhos pela beleza. Colecionava porque acreditava que cada um deles revelava alguma coisa sobre a natureza humana.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🚪</span></span>
+        <p>Quando Clara e Miguel entraram, encontraram um corredor comprido, iluminado apenas pela luz que atravessava as janelas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Na primeira parede havia um espelho enorme.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👤</span></span>
+        <p>Miguel aproximou-se e observou sua imagem.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🙂</span></span>
+        <p>— Curioso... continuo parecendo comigo.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌫️</span></span>
+        <p>— Esse é o primeiro engano que cometemos diante de um espelho. Acreditamos que reconhecer nosso rosto significa conhecer nossa identidade.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤨</span></span>
+        <p>Miguel franziu a testa.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Ela continuou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌬️</span></span>
+        <p>— O espelho mostra o que está diante dele. Não mostra o que aconteceu antes de chegarmos, o que estamos escondendo, o que nos machuca ou o que precisamos mudar. Ele não conhece nossas intenções, não escuta nossos pensamentos e não sabe quantas vezes sorrimos apenas para não preocupar alguém.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤔</span></span>
+        <p>— Então o espelho mente? — perguntou Miguel.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>— Não. O espelho é honesto. Quem costuma mentir é a interpretação que fazemos daquilo que ele mostra.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🚶</span></span>
+        <p>Os dois seguiram pelo corredor.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>Encontraram um segundo espelho, mas aquele era diferente. Sua superfície estava ligeiramente deformada. Quando Miguel se aproximou, sua imagem pareceu mais larga, com os ombros exageradamente grandes e o rosto distorcido.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">😄</span></span>
+        <p>Ele riu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔨</span></span>
+        <p>— Esse espelho está quebrado.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🎭</span></span>
+        <p>— Ou talvez esteja nos mostrando algo que acontece todos os dias, só que sem vidro.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👁️</span></span>
+        <p>Miguel olhou novamente.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌫️</span></span>
+        <p>— Não entendi.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👥</span></span>
+        <p>— Pense nas pessoas que conhecemos. Algumas nos enxergam como heróis porque nunca conheceram nossas fragilidades. Outras nos consideram arrogantes porque nunca tiveram acesso às nossas inseguranças. Há quem nos julgue frios porque não sabe quantas vezes tivemos de aprender a não demonstrar nossas dores.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌙</span></span>
+        <p>Ela fez uma pequena pausa.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>— O problema começa quando acreditamos que o reflexo dos outros é a nossa verdadeira imagem.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>Miguel ficou pensativo.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔦</span></span>
+        <p>— Mas algumas pessoas realmente conseguem enxergar coisas em nós que não percebemos.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔑</span></span>
+        <p>— Sem dúvida. Às vezes, o olhar de alguém revela aquilo que nossa própria consciência tenta esconder. O problema não é escutar o outro. É entregar a ele o direito de definir quem somos.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">A armadilha dos reflexos</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Mais adiante, encontraram uma sala com dezenas de espelhos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🎭</span></span>
+        <p>Cada um apresentava uma imagem diferente de quem estivesse diante dele.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👤</span></span>
+        <p>Em um, Miguel parecia extremamente confiante. Em outro, parecia inseguro. Em um terceiro, parecia uma pessoa arrogante. Em outro, alguém incapaz de tomar decisões.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌗</span></span>
+        <p>Clara também encontrou versões diferentes de si mesma.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Havia uma Clara forte, outra frágil, uma sorridente, uma triste, uma aparentemente indiferente e até uma que parecia carregar uma tristeza que ela própria não reconhecia.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Miguel observou tudo aquilo e perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤔</span></span>
+        <p>— Qual dessas imagens é a verdadeira?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧩</span></span>
+        <p>— Talvez todas carreguem um fragmento de verdade. Mas nenhuma delas tem o direito de representar a totalidade de uma pessoa.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>— Então somos aquilo que os outros enxergam?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌊</span></span>
+        <p>— Não. Somos muito maiores do que a percepção que conseguem construir sobre nós.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🚶</span></span>
+        <p>Ela caminhou lentamente entre os espelhos.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🛡️</span></span>
+        <p>— Imagine alguém que tenha sido decepcionado tantas vezes que passou a desconfiar de todos. Para alguns, essa pessoa será difícil, distante, complicada. Mas talvez ninguém tenha percebido que, por trás daquela desconfiança, exista alguém que um dia confiou demais.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">⚖️</span></span>
+        <p>— Isso justifica suas atitudes? — perguntou Miguel.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🩹</span></span>
+        <p>— Não. Compreender uma ferida não significa justificar todas as consequências que ela produz. Uma coisa é entender por que alguém se tornou assim. Outra é aceitar que essa pessoa continue machucando os outros.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🍃</span></span>
+        <p>Miguel assentiu.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara continuou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>— É por isso que precisamos aprender a separar o espelho do reflexo. O espelho pode mostrar um comportamento que precisamos corrigir. Mas o reflexo distorcido pode transformar um erro em identidade, uma fase em destino e uma opinião em sentença.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌧️</span></span>
+        <p>Naquele instante, Miguel percebeu algo desconfortável.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Durante muito tempo, havia chamado de sinceridade aquilo que, algumas vezes, era apenas sua dificuldade em lidar com as próprias frustrações. Chamava de personalidade forte o que, em determinadas situações, era impaciência. Dizia que não precisava de ninguém, quando, na verdade, tinha medo de depender emocionalmente de alguém e se decepcionar novamente.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💔</span></span>
+        <p>Pela primeira vez, não gostou tanto da imagem que encontrou.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>Mas Clara não tentou consolá-lo.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Apenas disse:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌱</span></span>
+        <p>— O autoconhecimento nem sempre é uma experiência agradável. Às vezes, olhar para dentro é descobrir que também participamos da construção de algumas das coisas das quais reclamamos.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">O espelho que não refletia ninguém</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>No último cômodo havia um espelho coberto por um tecido branco.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🕯️</span></span>
+        <p>Parecia diferente dos demais. Não possuía moldura ornamentada, não tinha detalhes dourados e tampouco apresentava sinais de antiguidade.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✨</span></span>
+        <p>Clara retirou o tecido.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">😲</span></span>
+        <p>Os dois ficaram surpresos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌫️</span></span>
+        <p>O espelho não refletia absolutamente nada.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤲</span></span>
+        <p>Miguel aproximou o rosto, movimentou as mãos e até mudou de posição.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌑</span></span>
+        <p>Nada.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔨</span></span>
+        <p>— Agora encontramos um espelho realmente quebrado — disse ele.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara sorriu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💡</span></span>
+        <p>— Ou talvez o único que esteja tentando nos ensinar alguma coisa.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">📜</span></span>
+        <p>Sobre uma pequena mesa havia um bilhete escrito à mão:</p>
+      </div>
+
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✍️</span></span>
+        <p><em>“Quando você precisar saber quem é, não procure apenas aquilo que consegue enxergar. Observe também aquilo que escolhe fazer quando ninguém está olhando.”</em></p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👁️</span></span>
+        <p>Miguel leu novamente.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara explicou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌳</span></span>
+        <p>— Existe uma diferença enorme entre a imagem que construímos e o caráter que desenvolvemos. A imagem depende de quem está olhando. O caráter aparece principalmente quando não existe plateia.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤔</span></span>
+        <p>— Quer dizer que podemos passar a vida inteira tentando parecer pessoas boas sem realmente nos tornarmos melhores?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🎭</span></span>
+        <p>— Exatamente. Podemos colecionar elogios, construir reputações, publicar discursos sobre respeito, lealdade e empatia. Mas, no cotidiano, são nossas atitudes que revelam o quanto dessas palavras realmente nos pertence.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌬️</span></span>
+        <p>Ela se aproximou da janela.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✨</span></span>
+        <p>— O espelho da aparência pergunta: "Como estou sendo visto?". O espelho da consciência pergunta: "Quem estou sendo quando ninguém precisa me aplaudir?".</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌙</span></span>
+        <p>Miguel permaneceu calado.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>Talvez aquela fosse a primeira vez em muito tempo que não procurava uma resposta para rebater.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🕊️</span></span>
+        <p>Apenas escutava.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">Para onde realmente fugimos?</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌧️</span></span>
+        <p>Quando deixaram a hospedaria, a chuva havia começado.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌳</span></span>
+        <p>Os dois se abrigaram debaixo de uma árvore e ficaram observando as gotas escorrerem pelas folhas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Miguel voltou à pergunta inicial:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧳</span></span>
+        <p>— Clara, ainda quer fugir comigo?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👀</span></span>
+        <p>Ela olhou para ele.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧭</span></span>
+        <p>— Quero. Mas agora acho que precisamos escolher melhor o destino.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>— Para onde você iria?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌬️</span></span>
+        <p>Clara respirou profundamente e respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🏡</span></span>
+        <p>— Eu iria para um lugar onde pudéssemos conversar sem precisar vencer uma discussão. Onde o silêncio não fosse interpretado como desprezo, onde uma pergunta não fosse tratada como acusação e onde admitir um erro não fosse considerado sinal de fraqueza.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🙂</span></span>
+        <p>Miguel sorriu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌫️</span></span>
+        <p>— Parece um lugar difícil de encontrar.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✨</span></span>
+        <p>— Talvez porque não seja exatamente um lugar.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Ela continuou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>— Eu iria para um lugar onde pudéssemos ser humanos. Com nossas contradições, nossos dias bons e ruins, nossas certezas provisórias e nossas dúvidas permanentes. Um lugar onde ninguém precisasse parecer invencível para ser respeitado.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌀</span></span>
+        <p>— E se descobrirmos que não conseguimos chegar lá?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌱</span></span>
+        <p>— Então teremos de começar construindo esse lugar dentro de nós.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌙</span></span>
+        <p>Ele ficou alguns instantes em silêncio e perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔍</span></span>
+        <p>— Mas como saberemos que estamos realmente nos enxergando, e não apenas criando outra versão confortável de nós mesmos?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara sorriu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>— Fazendo perguntas que nem sempre gostaríamos de responder.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>— Como quais?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">❓</span></span>
+        <p>— Será que estou sendo justo ou apenas quero ter razão? Será que estou ouvindo ou somente esperando minha vez de falar? Será que estou respeitando as diferenças ou tolerando as pessoas apenas enquanto elas concordam comigo? Será que estou sendo verdadeiro ou apenas protegendo a imagem que construí?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🥀</span></span>
+        <p>Miguel baixou os olhos.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💧</span></span>
+        <p>— Essas perguntas incomodam.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔑</span></span>
+        <p>— Algumas verdades incomodam porque chegam a lugares onde nossas desculpas costumavam morar.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌤️</span></span>
+        <p>A chuva começou a diminuir.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🛤️</span></span>
+        <p>E os dois continuaram caminhando.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">A última reflexão</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Naquela noite, Miguel voltou para casa e ficou alguns minutos diante do espelho do banheiro.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">👤</span></span>
+        <p>Olhou para o próprio rosto, como havia feito tantas outras vezes.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✨</span></span>
+        <p>Mas alguma coisa havia mudado.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>Não procurou sinais de cansaço, não tentou identificar imperfeições e tampouco buscou a aprovação da própria aparência.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>Pensou nas pessoas que havia julgado, nas que havia afastado, nas oportunidades em que poderia ter escutado mais e nas ocasiões em que confundiu orgulho com dignidade.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Percebeu que, durante muito tempo, havia tentado corrigir os reflexos que os outros produziam sobre ele, sem perceber que também precisava cuidar daquilo que projetava sobre os outros.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌊</span></span>
+        <p>Entendeu que não poderia controlar todas as interpretações, impedir todos os julgamentos ou convencer todas as pessoas de suas intenções.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🔑</span></span>
+        <p>Mas poderia escolher suas atitudes.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌱</span></span>
+        <p>Poderia reconhecer os próprios erros sem transformar a culpa em moradia. Poderia estabelecer limites sem perder a humanidade. Poderia ouvir críticas sem aceitar todas como verdades. Poderia mudar sem precisar pedir autorização àqueles que se acostumaram com sua antiga versão.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧭</span></span>
+        <p>E, principalmente, poderia parar de confundir a imagem que os outros tinham dele com a responsabilidade de descobrir quem realmente desejava ser.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌅</span></span>
+        <p>Na manhã seguinte, encontrou Clara novamente.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌞</span></span>
+        <p>Dessa vez, não havia perguntas sobre destinos distantes.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">☕</span></span>
+        <p>Apenas uma conversa tranquila, dois cafés e a sensação de que algumas viagens começam quando deixamos de fugir de nós mesmos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Antes de se despedirem, Miguel disse:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧭</span></span>
+        <p>— Acho que descobri para onde gostaria de fugir.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Clara perguntou:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>— Para onde?</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p>Ele respondeu:</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🕯️</span></span>
+        <p>— Para dentro de mim, mas sem me esconder. Quero encontrar aquilo que ainda preciso melhorar, reconhecer aquilo que não devo perder e aprender a conviver com minhas imperfeições sem transformá-las em desculpas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🙂</span></span>
+        <p>Clara sorriu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌱</span></span>
+        <p>— Então você finalmente entendeu.</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">❓</span></span>
+        <p>— O quê?</p>
+      </div>
+
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>— Que o espelho nunca foi nosso inimigo. Ele apenas devolve uma imagem. O perigo está em acreditar que essa imagem, ou qualquer reflexo produzido pelos olhos de outra pessoa, seja capaz de contar uma história inteira.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🛤️</span></span>
+        <p>E seguiram seus caminhos.</p>
+      </div>
+
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">Moral da história</h3>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p>Talvez a maior armadilha da existência seja passar tanto tempo tentando corrigir a maneira como somos vistos que acabamos esquecendo de cuidar da maneira como realmente somos.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🤍</span></span>
+        <p>O espelho não escolhe o que mostrar. Ele apenas reflete.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌊</span></span>
+        <p>Mas as pessoas interpretam, acrescentam suas experiências, projetam suas dores, misturam expectativas e, muitas vezes, enxergam no outro aquilo que ainda não conseguiram compreender em si mesmas.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🧭</span></span>
+        <p>Por isso, não permita que um reflexo distorcido se transforme na sua identidade. Escute, reflita, reconheça seus erros, mas não entregue sua essência a qualquer olhar.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">⚖️</span></span>
+        <p>Também não use o argumento de que foi mal interpretado para fugir da responsabilidade por aquilo que suas atitudes provocam.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💭</span></span>
+        <p>Afinal, existe uma diferença entre não ser compreendido e não querer se compreender.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">💬</span></span>
+        <p><strong>E talvez a pergunta mais profunda não seja:</strong></p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🛤️</span></span>
+        <p><em>Se tivéssemos de fugir agora para qualquer lugar, para onde me levarias?</em></p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">✨</span></span>
+        <p><strong>Mas sim:</strong></p>
+      </div>
+
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌓</span></span>
+        <p><strong>Se pudéssemos fugir de todas as opiniões, julgamentos e expectativas do mundo, teríamos coragem de permanecer diante do nosso próprio espelho?</strong></p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🚶</span></span>
+        <p>Porque fugir de um lugar é relativamente fácil.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🎭</span></span>
+        <p>Difícil mesmo é abandonar as versões de nós mesmos que construímos para sermos aceitos, admirados ou simplesmente não sermos rejeitados.</p>
+      </div>
+
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim ✨"><span class="emoji-core">🌅</span></span>
+        <p>E, no fim, talvez amadurecer seja justamente isso: aprender a olhar para o espelho sem vaidade, para o reflexo dos outros sem submissão e para a própria consciência sem medo.</p>
+      </div>
+
+      <div class="final-block reveal">
+        <p>🔑 Não somos obrigados a ser aquilo que enxergam em nós. Mas somos responsáveis por aquilo que escolhemos nos tornar. 🤍</p>
+      </div>
+    </section>
+
+    <!-- ======== JARDIM DO ESPELHO ======== -->
+    <section class="jardim-card" id="jardim-espelho" aria-label="Perguntas da carta do espelho">
+      <h2>🌓 O espelho que escuta</h2>
+      <p class="lead">Este espelho também guarda <strong>25 perguntas de profundidade</strong> — sobre a imagem que os outros constroem de nós, sobre quem somos quando ninguém está olhando e sobre a coragem de ficar diante do próprio reflexo. Uma delas florescerá para você de forma aleatória. Depois de fechá-la, escreva o que sentiu — e o vidro devolve, em lugar de uma imagem, um acolhimento feito sob medida para o seu momento. ✨</p>
+      <button class="btn btn-primary ask-btn" data-pool="espelho">🌓 Quero uma pergunta do espelho</button>
+    </section>
+
+      <div class="garden-slot"></div>
+    </section>
+
+    <section class="view" id="view-versao" data-route="versao">
+      <a class="back-link" href="#/">← todas as cartas</a>
+
+      <!-- ======== A CARTA DA NOVA VERSÃO ======== -->
+      <section class="letter-card" id="carta-versao" aria-label="Carta da nova versão">
+        <div class="letter-head">
+          <p class="lh-kicker">carta nº 3 · para quem busca a própria identidade 🌱</p>
+          <h2>A versão que ainda não nasceu</h2>
+          <p class="lh-sub">Uma parábola sobre a identidade que você perdeu tentando ser aquilo que esperavam de você, sobre o olhar que deixou de direcionar para si mesmo e sobre a coragem de escolher quem deseja se tornar.</p>
+        </div>
+        <div class="flourish">❦ ❀ ❦</div>
+
+      <div class="passage dropcap reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Havia um homem que, durante muitos anos, acreditou que precisava se tornar alguém para merecer o reconhecimento dos outros.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Não era um homem sem sonhos. Pelo contrário, carregava tantos dentro de si que, às vezes, mal conseguia distinguir quais realmente lhe pertenciam.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌤️</span></span>
+        <p>Desde muito cedo, aprendeu que existiam maneiras certas de falar, de agir, de se comportar e até de sentir. Descobriu que algumas versões de si eram bem recebidas, enquanto outras provocavam desconforto.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Quando era compreensivo, era considerado uma boa pessoa. Quando estabelecia limites, diziam que havia mudado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>Quando concordava, era fácil conviver com ele. Quando discordava, tornava-se difícil.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>Quando estava disponível, era lembrado. Quando precisava de espaço, era esquecido.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>E, pouco a pouco, sem perceber, começou a fazer algo perigoso: deixou de perguntar quem era para descobrir quem precisava ser para continuar sendo aceito.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>No começo, parecia maturidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Aprendeu a controlar palavras, esconder algumas vontades, diminuir certas opiniões e engolir desconfortos. Passou a escolher cuidadosamente aquilo que mostrava ao mundo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎨</span></span>
+        <p>Construía uma versão para cada ambiente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🏢</span></span>
+        <p>Uma versão no trabalho, outra entre amigos, outra dentro de casa e uma especialmente preparada para aquelas pessoas cuja aprovação parecia valer mais do que sua própria tranquilidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔧</span></span>
+        <p>O problema é que toda versão criada para agradar alguém exige manutenção.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🥱</span></span>
+        <p>E ele estava ficando cansado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💤</span></span>
+        <p>Muito cansado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🏘️</span></span>
+        <p>Certa manhã, caminhando por uma rua antiga, encontrou uma pequena loja de espelhos. Não havia grandes vitrines, letreiros luminosos ou qualquer sinal de que aquele lugar escondesse alguma coisa especial.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✍️</span></span>
+        <p>Na entrada, havia apenas uma frase escrita à mão:</p>
+      </div>
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📜</span></span>
+        <p><em>“Nem todo espelho mostra quem você é. Alguns apenas devolvem aquilo que você aprendeu a enxergar.”</em></p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>Curioso, entrou.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🧓</span></span>
+        <p>Atrás do balcão estava um senhor de aparência tranquila, com olhos de quem parecia ter aprendido a observar sem precisar julgar.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>— Posso ajudá-lo? — perguntou o velho.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙂</span></span>
+        <p>O homem respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>— Estou procurando um espelho.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😊</span></span>
+        <p>O senhor sorriu.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Para enxergar seu rosto ou para descobrir quem você se tornou?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😟</span></span>
+        <p>A pergunta o incomodou.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>— Não sei se existe diferença.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌗</span></span>
+        <p>— Existe uma diferença enorme — respondeu o velho. — Seu rosto mostra aquilo que o tempo fez com você. Mas seu olhar revela aquilo que você permitiu que o mundo fizesse com sua identidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤐</span></span>
+        <p>O homem ficou em silêncio.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚶</span></span>
+        <p>O velho apontou para três espelhos posicionados no fundo da loja.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🕯️</span></span>
+        <p>— Experimente olhar para cada um deles. Talvez encontre algo que esteja procurando há muito tempo.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">O primeiro espelho: a versão que os outros construíram</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>O primeiro espelho era grande, bonito e perfeitamente iluminado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Quando o homem se aproximou, viu uma imagem aparentemente admirável.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👤</span></span>
+        <p>Ali estava alguém que todos pareciam gostar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😌</span></span>
+        <p>Um homem sempre disponível, sempre educado, sempre compreensivo. Alguém que evitava conflitos, aceitava responsabilidades, sorria mesmo quando estava desconfortável e raramente decepcionava alguém.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💎</span></span>
+        <p>Era uma imagem impecável.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤔</span></span>
+        <p>Mas havia algo estranho.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌬️</span></span>
+        <p>Quanto mais ele observava, mais percebia que aquele homem não parecia respirar livremente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Seu sorriso era calculado. Sua postura era rígida. Seus olhos estavam atentos às reações de quem o observava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👀</span></span>
+        <p>Parecia estar sempre esperando uma avaliação.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>Então perguntou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Quem é esse homem?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>— É a versão que você construiu para ser aceito.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙂</span></span>
+        <p>— Mas as pessoas gostam dele.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤝</span></span>
+        <p>— Naturalmente. Ele aprendeu a entregar exatamente aquilo que muitas pessoas desejam receber.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👀</span></span>
+        <p>O homem voltou a observar a imagem.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Então qual é o problema?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>— O problema começa quando você recebe aplausos por representar um personagem e, depois de algum tempo, já não consegue mais reconhecer o próprio rosto quando está sozinho.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌙</span></span>
+        <p>O silêncio tomou conta da loja.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho continuou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🛡️</span></span>
+        <p>— Existe uma diferença entre ser uma pessoa agradável e viver tentando não desagradar ninguém. A primeira nasce da educação. A segunda, muitas vezes, nasce do medo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙇</span></span>
+        <p>O homem abaixou a cabeça.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Lembrou-se de quantas vezes havia dito que estava tudo bem quando não estava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>De quantas oportunidades recusou por medo de decepcionar alguém.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>De quantas vezes mudou de opinião não porque encontrou novos argumentos, mas porque percebeu que sua verdade não seria bem recebida.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💔</span></span>
+        <p>E compreendeu algo doloroso:</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🥀</span></span>
+        <p>Talvez algumas pessoas não gostassem exatamente dele. Gostassem da facilidade que encontravam naquela versão dele.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>A versão que não questionava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>A versão que não exigia reciprocidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>A versão que estava sempre disponível.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>A versão que não precisava de nada.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>E então percebeu que havia passado tanto tempo tentando ser necessário para os outros que quase havia se tornado um desconhecido para si mesmo.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">O segundo espelho: a versão ilusória que você aprendeu a acreditar</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>O segundo espelho era diferente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔮</span></span>
+        <p>Sua moldura parecia antiga, mas a superfície refletia imagens que mudavam constantemente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Quando o homem se aproximou, viu várias versões de si mesmo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🏆</span></span>
+        <p>Em uma, era extremamente bem-sucedido.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👏</span></span>
+        <p>Em outra, era admirado por todos.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌟</span></span>
+        <p>Em outra, tinha uma vida perfeita, sem dificuldades, sem fracassos e sem qualquer sinal de vulnerabilidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>Mas, em todas elas, existia uma característica em comum: ele precisava provar alguma coisa.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Precisava demonstrar que estava bem.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🥇</span></span>
+        <p>Que havia vencido.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Que não sentia falta de ninguém.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙅</span></span>
+        <p>Que não precisava de ajuda.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💪</span></span>
+        <p>Que era forte o suficiente para suportar qualquer situação.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙂</span></span>
+        <p>O homem sorriu discretamente.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😊</span></span>
+        <p>— Esse espelho parece mostrar aquilo que eu gostaria de ser.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌗</span></span>
+        <p>— Não exatamente. Ele mostra aquilo que você acredita que precisa parecer para não ser considerado insuficiente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😟</span></span>
+        <p>A expressão do homem mudou.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Mas não é errado querer ser admirado, crescer e conquistar coisas?</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💡</span></span>
+        <p>— Não. O perigo não está em desejar crescer. Está em transformar o crescimento numa tentativa interminável de provar seu valor.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚶</span></span>
+        <p>O velho se aproximou do espelho.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔮</span></span>
+        <p>— Observe com atenção. Nessa imagem, você tem reconhecimento, mas não tem descanso. Tem admiradores, mas não tem intimidade. Tem conquistas, mas não consegue aproveitá-las porque está ocupado demais pensando na próxima prova que precisa apresentar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👀</span></span>
+        <p>O homem observou novamente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>Era estranho.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Mesmo nas imagens em que tudo parecia dar certo, ele continuava inquieto.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Por que não consigo ficar satisfeito nessa versão?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🧩</span></span>
+        <p>— Porque ela não foi construída a partir de seus valores. Foi construída a partir das expectativas que você absorveu.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>E acrescentou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌊</span></span>
+        <p>— Há pessoas que passam a vida tentando alcançar uma imagem que nem sequer escolheram. Correm atrás de um padrão de sucesso que não conversa com sua felicidade, de uma aparência que não representa sua essência e de uma aprovação que muda de acordo com o humor de quem observa.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>O homem começou a compreender.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>A versão ilusória não era necessariamente uma mentira contada aos outros.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>Era, principalmente, uma mentira que ele havia começado a contar para si mesmo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Acreditava que precisava ser mais interessante, mais forte, mais produtivo, mais bonito, mais bem-sucedido e mais admirado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>Não porque todas essas coisas fossem desejos verdadeiros, mas porque, em algum momento, começou a acreditar que ser simplesmente quem era não bastava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚠️</span></span>
+        <p>E talvez essa fosse uma das maiores armadilhas da vida:</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🕳️</span></span>
+        <p>Passar tantos anos tentando alcançar uma versão idealizada de si mesmo que, quando finalmente encontra uma oportunidade de viver, já não sabe mais do que realmente gosta.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">O terceiro espelho: o olhar daquilo que você deixou de ver em si</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>O terceiro espelho era pequeno.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🕯️</span></span>
+        <p>Não tinha moldura sofisticada, não refletia imagens grandiosas e tampouco apresentava qualquer iluminação especial.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>Na verdade, parecia um espelho comum.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚶</span></span>
+        <p>O homem se aproximou.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👤</span></span>
+        <p>Olhou para o próprio rosto.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Dessa vez, não viu um personagem, nem uma projeção de sucesso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Viu apenas a si mesmo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🥀</span></span>
+        <p>E, curiosamente, sentiu vontade de desviar o olhar.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— O que devo procurar aqui? — perguntou.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🕯️</span></span>
+        <p>— Aquilo que você deixou de observar enquanto estava ocupado demais tentando corresponder às expectativas.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤫</span></span>
+        <p>O homem permaneceu em silêncio.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Então começou a enxergar pequenas coisas.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👦</span></span>
+        <p>Viu o menino que tinha sonhos antes de aprender a ter medo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌍</span></span>
+        <p>Viu o jovem que desejava experimentar o mundo, mas adiou escolhas esperando o momento perfeito.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤲</span></span>
+        <p>Viu as vezes em que foi generoso sem precisar anunciar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🏔️</span></span>
+        <p>Viu as batalhas que enfrentou sem receber aplausos.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌅</span></span>
+        <p>Viu as noites em que teve vontade de desistir, mas levantou no dia seguinte.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>Viu os erros que cometeu e as oportunidades que perdeu.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💔</span></span>
+        <p>Viu também as pessoas que machucou, as palavras que deveria ter escolhido melhor e os momentos em que poderia ter sido mais corajoso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Pela primeira vez, não tentou justificar tudo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Não tentou parecer melhor do que era.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👁️</span></span>
+        <p>Simplesmente observou.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>E percebeu que sua versão real não era perfeita.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Mas também não era aquela pessoa limitada que algumas experiências, julgamentos e rejeições o fizeram acreditar que fosse.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Era alguém em construção.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌿</span></span>
+        <p>Alguém que tinha qualidades e contradições, virtudes e fragilidades, medos e possibilidades.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📖</span></span>
+        <p>Alguém que não precisava apagar sua história para começar um novo capítulo.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Então essa é minha verdadeira versão? — perguntou.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌗</span></span>
+        <p>— Não pense que sua versão real é uma fotografia definitiva. Você não nasceu para permanecer igual. Sua identidade não é uma prisão. Você pode amadurecer, mudar de opinião, aprender, reconstruir hábitos e abandonar comportamentos que já não fazem sentido.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>Fez uma pausa e continuou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>— Mas existe uma diferença entre mudar porque descobriu que pode ser melhor e mudar porque alguém convenceu você de que nunca foi suficiente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💧</span></span>
+        <p>O homem sentiu os olhos marejarem.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>Talvez não estivesse triste.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Talvez estivesse apenas reencontrando uma parte de si que havia ficado esquecida durante muito tempo.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">A conversa que mudou sua maneira de enxergar a vida</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚶</span></span>
+        <p>Depois de observar os três espelhos, o homem voltou até o balcão.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Existe uma maneira de recuperar o tempo que perdi tentando ser aquilo que os outros queriam?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>— O tempo não volta. Mas a consciência pode impedir que você continue entregando o futuro ao mesmo erro.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— E como começo?</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔑</span></span>
+        <p>— Primeiro, pare de confundir rejeição com fracasso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>Nem todo mundo vai gostar da sua evolução. Algumas pessoas estavam acostumadas com a sua antiga disponibilidade, com seus silêncios e com a facilidade de prever suas reações.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Quando você começar a estabelecer limites, talvez digam que ficou diferente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌿</span></span>
+        <p>Quando você começar a se posicionar, talvez digam que ficou arrogante.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍃</span></span>
+        <p>Quando deixar de aceitar determinadas situações, talvez digam que está difícil de conviver.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🛡️</span></span>
+        <p>Mas não permita que toda mudança seja interpretada como defeito apenas porque deixou de ser conveniente para alguém.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O homem perguntou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— E se eu estiver errado?</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>— Então reconheça. Maturidade não é acreditar que você está sempre certo. É ter coragem de rever suas escolhas sem precisar abandonar sua dignidade.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho continuou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🧭</span></span>
+        <p>— Depois, aprenda a distinguir a voz da sua consciência do barulho das expectativas externas. Nem toda crítica merece ser ignorada, assim como nem toda opinião merece ser obedecida.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Há pessoas que apontam seus erros porque desejam seu crescimento. Outras apontam suas diferenças porque preferiam que você continuasse igual.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔑</span></span>
+        <p>Sua responsabilidade é aprender a reconhecer a diferença.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌬️</span></span>
+        <p>O homem respirou profundamente.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Mas ainda tenho medo de mudar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🙂</span></span>
+        <p>O velho sorriu.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌙</span></span>
+        <p>— Naturalmente. Existe uma segurança estranha em permanecer numa vida que já conhecemos, mesmo quando ela não nos faz bem. O desconhecido assusta porque exige decisões. E decisões têm consequências.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Então disse algo que o homem jamais esqueceria:</p>
+      </div>
+      <div class="passage bigquote reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🗝️</span></span>
+        <p>Às vezes, você não está preso porque não tem saída. Está preso porque continua esperando que alguém autorize sua partida.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">Os cinco minutos e os cinco anos</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>O homem permaneceu alguns instantes olhando para o chão.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>Lembrou-se de quantas vezes havia adiado seus próprios planos.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📅</span></span>
+        <p>Segunda-feira começaria.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📅</span></span>
+        <p>No próximo mês mudaria.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💪</span></span>
+        <p>Depois das dificuldades teria coragem.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>Quando estivesse mais preparado, tentaria.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👥</span></span>
+        <p>Quando as pessoas entendessem, seguiria em frente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌀</span></span>
+        <p>Sempre existia uma justificativa aparentemente razoável para deixar sua transformação para depois.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho percebeu sua inquietação e disse:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>— Quero lhe contar algo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌰</span></span>
+        <p>Havia, naquela mesma cidade, um jardineiro que possuía duas sementes raras.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>A primeira foi plantada em um terreno pequeno, sem grandes promessas. O jardineiro cuidava dela diariamente, mesmo quando não havia sinais de crescimento.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📦</span></span>
+        <p>A segunda ficou guardada dentro de uma caixa.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>O jardineiro acreditava que deveria esperar as condições perfeitas: a estação ideal, a temperatura adequada, a terra mais fértil e o momento em que tivesse absoluta certeza de que a árvore cresceria.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌤️</span></span>
+        <p>Os dias passaram.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌙</span></span>
+        <p>Depois os meses.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌳</span></span>
+        <p>A primeira semente rompeu a terra, criou raízes e, com o tempo, tornou-se uma árvore capaz de oferecer sombra.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📦</span></span>
+        <p>A segunda continuou intacta dentro da caixa.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>Um dia, alguém perguntou ao jardineiro:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Por que você não plantou a segunda semente?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>Ele respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📦</span></span>
+        <p>— Estava esperando o momento certo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👀</span></span>
+        <p>O visitante olhou para a árvore e depois para a caixa.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌳</span></span>
+        <p>— E você não percebeu que, enquanto esperava pelo momento perfeito, estava impedindo a possibilidade de viver o momento possível?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho olhou para o homem e concluiu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🥀</span></span>
+        <p>— É assim que muitas transformações morrem. Não por falta de capacidade, mas pelo hábito de adiar o primeiro passo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>Às vezes, cinco minutos de desânimo são suficientes para convencer alguém a abandonar uma decisão que poderia transformar os próximos cinco anos.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌧️</span></span>
+        <p>Cinco minutos de medo podem fazer você desistir de uma conversa necessária.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>Cinco minutos de insegurança podem impedir uma candidatura.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>Cinco minutos de comparação podem fazer você desvalorizar uma conquista.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💧</span></span>
+        <p>Cinco minutos de tristeza podem convencê-lo de que todo o esforço foi inútil.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Mas escute: sentir desânimo não significa que você precisa desistir. Sentir medo não significa que está no caminho errado. Ter um dia ruim não significa que sua vida está indo mal.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌤️</span></span>
+        <p>Você não precisa estar motivado todos os dias.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💡</span></span>
+        <p>Precisa aprender a não transformar um sentimento passageiro numa decisão permanente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>E há uma diferença enorme entre respeitar o próprio cansaço e entregar seus sonhos a ele.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">A decisão diante da porta</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>Antes de sair, o homem fez uma última pergunta:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Se eu decidir mudar hoje, quem garante que conseguirei me tornar essa nova pessoa?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>O velho respondeu:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>— Ninguém.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">😟</span></span>
+        <p>O homem pareceu decepcionado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>Mas o velho continuou:</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🛡️</span></span>
+        <p>— Ninguém pode garantir que você não vai errar, que não encontrará dificuldades ou que não terá vontade de voltar aos velhos hábitos. A transformação não vem acompanhada de garantias. Ela vem acompanhada de responsabilidade.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— Então o que devo fazer?</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔑</span></span>
+        <p>— Escolha uma atitude que esteja alinhada com a pessoa que deseja se tornar. Depois, repita essa escolha até que ela deixe de ser uma promessa e se transforme em comportamento.</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>— E se as pessoas não reconhecerem minha mudança?</p>
+      </div>
+      <div class="passage dialogue reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>— Não transforme sua evolução numa apresentação para uma plateia. Você não precisa convencer todos de que mudou. Algumas mudanças precisam ser vividas antes de serem percebidas.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌓</span></span>
+        <p>O homem olhou novamente para os espelhos.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>O primeiro continuava mostrando a versão que agradava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>O segundo continuava projetando a versão que impressionava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Mas o terceiro parecia diferente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💡</span></span>
+        <p>Não porque sua aparência tivesse mudado, mas porque agora ele sabia o que procurar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Viu alguém que ainda tinha muito a aprender.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌿</span></span>
+        <p>Alguém que não precisava competir com o tempo dos outros.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍃</span></span>
+        <p>Alguém que poderia recomeçar sem fingir que nunca havia errado.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🕊️</span></span>
+        <p>Alguém que precisava parar de pedir permissão para viver de acordo com aquilo em que acreditava.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>Então abriu a porta e saiu.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🏘️</span></span>
+        <p>O mundo continuava exatamente igual.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>As mesmas ruas, os mesmos problemas, as mesmas pessoas e as mesmas responsabilidades.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Mas havia uma diferença.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Pela primeira vez em muito tempo, ele não estava tentando descobrir qual versão de si seria mais aceita naquele dia.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🧭</span></span>
+        <p>Estava decidido a descobrir qual atitude o aproximaria da pessoa que desejava ser.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔑</span></span>
+        <p>E essa decisão mudou tudo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>Não imediatamente.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Não de maneira mágica.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🛤️</span></span>
+        <p>Mas mudou a direção.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌟</span></span>
+        <p>E, às vezes, mudar a direção é muito mais importante do que acelerar os passos.</p>
+      </div>
+      <div class="orn">❀ ❀ ❀</div>
+      <h3 class="chapter">A reflexão: quem está escolhendo a sua versão?</h3>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Talvez você também tenha passado tempo demais tentando caber em lugares que exigiam que você diminuísse alguma parte de si.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>Talvez tenha aprendido a sorrir para não explicar suas dores, concordar para evitar conflitos ou esconder seus sonhos porque alguém considerou suas possibilidades exageradas.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤐</span></span>
+        <p>Talvez tenha se acostumado tanto a ouvir o que deveria ser que deixou de escutar aquilo que realmente deseja.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">❓</span></span>
+        <p>E existe uma pergunta que merece ser feita com honestidade:</p>
+      </div>
+      <div class="passage bigstrong reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⚖️</span></span>
+        <p>Você está construindo uma vida que faz sentido para você ou está apenas mantendo uma imagem que faz sentido para os outros?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Não confunda sua versão real com a pessoa que você era antes de amadurecer. Sua essência não exige que você permaneça igual. Ela permite que você evolua sem precisar viver de aparências.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌿</span></span>
+        <p>Você pode ser gentil sem ser submisso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💪</span></span>
+        <p>Pode ser forte sem esconder suas fragilidades.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌟</span></span>
+        <p>Pode ser ambicioso sem transformar sua vida numa competição.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤲</span></span>
+        <p>Pode reconhecer seus erros sem se reduzir a eles.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💛</span></span>
+        <p>Pode amar alguém sem abandonar a si mesmo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🛤️</span></span>
+        <p>Pode mudar de caminho sem considerar sua história um fracasso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🎭</span></span>
+        <p>E, principalmente, pode deixar de representar um papel sem precisar transformar todos ao seu redor em vilões.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Porque a verdadeira transformação não consiste em provar que os outros estavam errados sobre você.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔑</span></span>
+        <p>Consiste em deixar de permitir que a opinião deles determine o limite daquilo que você pode se tornar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Existe uma versão sua que ainda não nasceu.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌫️</span></span>
+        <p>Ela não está escondida em algum lugar distante, esperando que a vida fique perfeita.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌟</span></span>
+        <p>Ela está nas decisões que você continua adiando, nos limites que precisa estabelecer, nos hábitos que precisa abandonar, nas oportunidades que precisa enfrentar e nas pequenas atitudes que escolhe tomar quando ninguém está olhando.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">📚</span></span>
+        <p>Talvez ela esteja esperando que você volte a estudar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤍</span></span>
+        <p>Que cuide melhor de si.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🚪</span></span>
+        <p>Que abandone uma relação com aquilo que já não é saudável.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Que tenha coragem de começar um projeto.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🔍</span></span>
+        <p>Que pare de se comparar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👑</span></span>
+        <p>Que reconheça seu próprio valor.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌤️</span></span>
+        <p>Ou simplesmente que volte a acreditar que sua história ainda pode ser diferente.</p>
+      </div>
+      <div class="passage bigstrong reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">⏳</span></span>
+        <p>Não deixe que cinco minutos de desânimo roubem cinco anos de transformação.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌙</span></span>
+        <p>Você não precisa resolver toda a sua vida hoje.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🧭</span></span>
+        <p>Mas precisa compreender que o futuro não será construído apenas pelas coisas que deseja. Será construído também pelas decisões que tiver coragem de tomar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🍂</span></span>
+        <p>E, quando olhar para trás, talvez descubra que o momento mais importante da sua transformação não foi aquele em que todos reconheceram sua mudança.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Foi aquele em que você finalmente deixou de precisar do reconhecimento deles para começar.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">👁️</span></span>
+        <p>Porque existe uma diferença entre ser visto pelo mundo e finalmente conseguir enxergar a si mesmo.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💬</span></span>
+        <p>E talvez a pergunta mais importante não seja:</p>
+      </div>
+      <div class="passage em reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">💭</span></span>
+        <p>Quem esperam que eu seja?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">✨</span></span>
+        <p>Mas sim:</p>
+      </div>
+      <div class="passage bigstrong reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌱</span></span>
+        <p>Se eu deixasse de tentar corresponder às expectativas de todos, que pessoa eu finalmente teria coragem de me tornar?</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🤫</span></span>
+        <p>Pense nisso.</p>
+      </div>
+      <div class="passage reveal">
+        <span class="p-emoji" title="clique em mim 🌱"><span class="emoji-core">🌗</span></span>
+        <p>O espelho não escolhe sua imagem. A opinião dos outros não determina sua identidade. E o passado não tem autoridade para decidir sozinho o seu futuro.</p>
+      </div>
+      <div class="final-block reveal">
+        <p>🌱 A sua próxima versão não precisa da aprovação de ninguém para começar a existir. Ela precisa da sua decisão. ✨</p>
+      </div>
+      </section>
+
+      <!-- ======== BERÇO DA NOVA VERSÃO (perguntas) ======== -->
+      <section class="jardim-card" id="jardim-versao" aria-label="Perguntas da carta da nova versão">
+        <h2>🌱 O berço da nova versão</h2>
+        <p class="lead">Esta carta também guarda <strong>25 perguntas de profundidade</strong> — sobre as versões que construímos para agradar, sobre os planos que adiamos esperando o momento perfeito e sobre a coragem de escolher quem queremos nos tornar. Uma delas florescerá para você de forma aleatória. Depois de fechá-la, um espaço se abre para você escrever o que sentiu — e o berço responde com um acolhimento feito sob medida para o seu momento. 🌿</p>
+        <button class="btn btn-primary ask-btn" data-pool="versao">🌱 Quero uma pergunta da nova versão</button>
+      </section>
+
+      <div class="garden-slot"></div>
+    </section>
+
+
+    <!-- ======== SEU JARDIM DE REFLEXÕES (acompanha a carta aberta) ======== -->
+    <div id="gardenWrap" style="display:none">
+      <section class="jardim-card" id="meu-jardim" aria-label="Seu jardim de reflexões">
+      <h2>🌱 O seu jardim de reflexões</h2>
+      <p class="garden-label" id="gardenMsg">seu jardim de reflexões ainda está em semente — cada resposta enviada planta uma flor 🌷</p>
+      <div class="garden-flowers" id="flowers" aria-live="polite"></div>
+    </section>
+
+    <section class="responses" id="responsesArea" aria-label="Reflexões plantadas" style="display:none">
+      <h2 class="resp-title">🍂 Reflexões que você plantou</h2>
+      <div id="responses"></div>
+    </section>
+    </div><!-- /gardenWrap -->
+
+    <footer>
+      <div class="counter-strip" id="contador" role="status" aria-label="Pessoas tocadas por este cantinho">
+        <span class="cs-text">✦ este cantinho já tocou <strong id="viewCount">…</strong> <span id="viewWord">pessoas</span></span>
+        <button id="likeBtn" aria-label="Deixar um coração neste cantinho" title="Deixar um coração">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="heartCount">…</span>
+        </button>
+      </div>
+      <p class="f-serif">— que você também merece florescer 🌷</p>
+      <p>Cartas interativas feitas para aquecer corações. Volte sempre que o seu jardim precisar de água — ou o seu espelho, de luz.</p>
+    </footer>
+  </div>
+</main>
+
+<!-- ======== MODAL DA PERGUNTA ======== -->
+<div class="overlay" id="questionOverlay" role="dialog" aria-modal="true" aria-label="Pergunta para o seu coração">
+  <div class="modal">
+    <button class="x" id="qClose" aria-label="Fechar pergunta e refletir">✕</button>
+    <p class="q-kicker">Pergunta para o seu coração</p>
+    <span class="q-emoji" id="qEmoji">🌓</span>
+    <p class="q-text" id="qText"></p>
+    <p class="q-hint">Não existe resposta certa aqui — existe apenas a sua verdade. Respire, deixe a pergunta tocar você. 🌱</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="reflectBtn">Fechar e refletir ✍️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== MODAL DO SENTIMENTO ======== -->
+<div class="overlay" id="feelingOverlay" role="dialog" aria-modal="true" aria-label="Escreva o que sentiu">
+  <div class="modal">
+    <button class="x" id="fClose" aria-label="Fechar caixa de texto">✕</button>
+    <p class="q-kicker">Semente de reflexão</p>
+    <p class="f-title">Como essa pergunta tocou você? 💌</p>
+    <p class="f-sub">Escreva com sinceridade o sentimento que ela despertou — triste, alegre, confuso, vazio, esperançoso... tudo é bem-vindo aqui. Este é um espaço seguro.</p>
+    <textarea id="feelingInput" placeholder="Escreva aqui... este é um espaço seguro 🌱" maxlength="1200"></textarea>
+    <div class="counter"><span id="charCount">0</span> / 1200 caracteres</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="sendBtn" disabled>Enviar com carinho 🌷</button>
+    </div>
+    <button class="link-rever" id="backBtn">← rever a pergunta</button>
+  </div>
+</div>
+
+<button id="soundBtn" class="muted" aria-label="Ligar ou desligar música relaxante">🔇</button>
+<div id="soundHint" role="status">🎐 toque na tela para o som florescer</div>
+
+<script>
+/* =====================================================
+   CARTA DO JARDINEIRO — corações que florescem
+   ===================================================== */
+
+const $ = s => document.querySelector(s);
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function pickSome(arr,n){
+  const c=[...arr], out=[];
+  while(out.length<n && c.length){ out.push(c.splice(Math.floor(Math.random()*c.length),1)[0]); }
+  return out;
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------- pétalas flutuantes ao fundo ---------- */
+(function(){
+  const ems=['🌸','🍃','🌼','✨','🌿','🌷','🦋','🌓','🕯️','💫'];
+  const layer=document.createElement('div');
+  layer.className='bg-layer'; layer.setAttribute('aria-hidden','true');
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');
+    s.className='bgfloat';
+    s.textContent=ems[i%ems.length];
+    s.style.left=(Math.random()*96)+'%';
+    s.style.top=(Math.random()*96)+'%';
+    s.style.fontSize=(1.05+Math.random()*1.3)+'rem';
+    s.style.animationDuration=(7+Math.random()*8)+'s';
+    s.style.animationDelay=(-Math.random()*9)+'s';
+    s.style.opacity=(0.10+Math.random()*0.13).toFixed(2);
+    layer.appendChild(s);
+  }
+  document.body.appendChild(layer);
+})();
+
+/* ---------- revelação suave ao rolar ---------- */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+  });
+},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- emojis vivos: explosão de pétalas ao clicar ---------- */
+function bloomBurst(el){
+  const r=el.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const parts=['🌸','🍃','✨','💛','🌿','🤍'];
+  for(let i=0;i<7;i++){
+    const p=document.createElement('span');
+    p.className='burst';
+    p.textContent=parts[i%parts.length];
+    const ang=(Math.PI*2/7)*i + Math.random()*0.7;
+    const dist=48+Math.random()*42;
+    p.style.left=cx+'px'; p.style.top=cy+'px';
+    p.style.setProperty('--dx', (Math.cos(ang)*dist).toFixed(1)+'px');
+    p.style.setProperty('--dy', (Math.sin(ang)*dist-22).toFixed(1)+'px');
+    p.style.fontSize=(0.78+Math.random()*0.6)+'rem';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1150);
+  }
+}
+document.querySelectorAll('.p-emoji').forEach(el=>{
+  el.addEventListener('click',()=>bloomBurst(el));
+});
+
+/* =====================================================
+   MÚSICA RELAXANTE — gerada ao vivo com Web Audio
+   (calma, quente e esparsa: drone suave, pads longos,
+    notas raras da pêntatonica de Dó e eco leve)
+   ===================================================== */
+const Music=(function(){
+  const NOTE={C2:65.41,C3:130.81,F3:174.61,G3:196.00,A3:220.00,C4:261.63,D4:293.66,E4:329.63,G4:392.00,A4:440.00,C5:523.25,D5:587.33,E5:659.25};
+  const CHORDS=[
+    ['C3','G3','E4','D5'],
+    ['A3','E4','G4','C5'],
+    ['F3','C4','E4','A4'],
+    ['G3','D4','A4','C5']
+  ];
+  const MELODY=['C4','D4','E4','G4','A4','C5','D5','E5'];
+  let ctx=null,master=null,echo=null,lp=null,playing=false,timers=[],chordIdx=0,drone=null,droneGain=null;
+
+  function ensure(){
+    if(ctx) return;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=750; lp.connect(master);
+    /* respiração lenta do filtro: tom que abre e fecha como brisa */
+    const lfo=ctx.createOscillator(); lfo.frequency.value=0.045;
+    const lfoAmp=ctx.createGain(); lfoAmp.gain.value=160;
+    lfo.connect(lfoAmp); lfoAmp.connect(lp.frequency); lfo.start();
+    echo=ctx.createDelay(2); echo.delayTime.value=.45;
+    const fb=ctx.createGain(); fb.gain.value=.28;
+    const wet=ctx.createGain(); wet.gain.value=.32;
+    echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(master);
+  }
+  function pad(name,dur){
+    const t=ctx.currentTime, f=NOTE[name];
+    [['sine',0],['triangle',5]].forEach(pair=>{
+      const o=ctx.createOscillator(); o.type=pair[0]; o.frequency.value=f; o.detune.value=pair[1];
+      const g=ctx.createGain();
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(0.032,t+4);
+      g.gain.setValueAtTime(0.032,t+dur-5);
+      g.gain.linearRampToValueAtTime(0,t+dur);
+      o.connect(g); g.connect(lp); g.connect(echo);
+      o.start(t); o.stop(t+dur+0.1);
+    });
+  }
+  function startDrone(){
+    const t=ctx.currentTime;
+    drone=ctx.createOscillator(); drone.type='sine'; drone.frequency.value=NOTE.C2;
+    droneGain=ctx.createGain();
+    droneGain.gain.setValueAtTime(0,t);
+    droneGain.gain.linearRampToValueAtTime(0.016,t+6);
+    drone.connect(droneGain); droneGain.connect(lp);
+    drone.start(t);
+  }
+  function pluck(name,vol,dur){
+    const t=ctx.currentTime, f=NOTE[name];
+    const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(lp); g.connect(echo);
+    o.start(t); o.stop(t+dur+0.1);
+  }
+  function loopChords(){
+    if(!playing) return;
+    const dur=18;
+    CHORDS[chordIdx%CHORDS.length].forEach(n=>pad(n,dur+4));
+    chordIdx++;
+    timers.push(setTimeout(loopChords,dur*1000));
+  }
+  function loopMelody(){
+    if(!playing) return;
+    const wait=5000+Math.random()*4500;
+    timers.push(setTimeout(()=>{
+      if(Math.random()>0.3){
+        pluck(pick(MELODY),0.034+Math.random()*0.02,4.5+Math.random()*2);
+      }
+      loopMelody();
+    },wait));
+  }
+  function start(){
+    ensure();
+    if(playing) return;
+    if(ctx.state==='suspended'){ ctx.resume(); }
+    playing=true;
+    startDrone();
+    timers.push(setTimeout(loopChords,60));
+    timers.push(setTimeout(loopMelody,3000));
+    const t=ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value,t);
+    master.gain.linearRampToValueAtTime(0.34,t+3);
+  }
+  function stop(){
+    playing=false;
+    timers.forEach(clearTimeout); timers=[];
+    if(ctx){
+      const t=ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value,t);
+      master.gain.linearRampToValueAtTime(0,t+1.4);
+      if(droneGain){
+        droneGain.gain.cancelScheduledValues(t);
+        droneGain.gain.setValueAtTime(droneGain.gain.value,t);
+        droneGain.gain.linearRampToValueAtTime(0,t+1.4);
+      }
+      setTimeout(()=>{
+        if(!playing){
+          try{ if(drone){drone.stop(); drone=null;} }catch(e){}
+          if(ctx) ctx.suspend();
+        }
+      },1600);
+    }
+  }
+  function wake(){
+    try{
+      ensure();
+      if(playing) return true;
+      if(ctx.state==='suspended'){
+        ctx.resume().then(()=>{ if(ctx.state==='running') start(); }).catch(()=>{});
+        return false;
+      }
+      start();
+      return playing;
+    }catch(e){ return false; }
+  }
+  function toggle(){
+    try{ playing?stop():start(); }catch(e){ playing=false; }
+    return playing;
+  }
+  return {toggle, wake, stop, isPlaying:()=>playing};
+})();
+
+/* ---------- som: toca automaticamente ao abrir a página ---------- */
+const soundBtn=$('#soundBtn'), soundHint=$('#soundHint');
+let soundOn=true;
+
+function syncSoundUI(){
+  const p=Music.isPlaying();
+  soundBtn.textContent=p?'🔊':'🔇';
+  soundBtn.title=p?'Desligar música relaxante':'Ligar música relaxante';
+  soundBtn.setAttribute('aria-label',soundBtn.title);
+  soundBtn.classList.toggle('muted',!p);
+  soundHint.classList.toggle('show', !p && soundOn);
+}
+soundBtn.addEventListener('click',()=>{
+  if(Music.isPlaying()){ soundOn=false; Music.stop(); }
+  else{ soundOn=true; Music.wake(); }
+  setTimeout(syncSoundUI,350);
+});
+function tryAutoStart(){
+  if(!soundOn || Music.isPlaying()) return;
+  Music.wake();
+  syncSoundUI();
+}
+/* tenta tocar ao abrir; se o navegador bloquear, o som começa no primeiro toque na tela */
+setTimeout(tryAutoStart,350);
+setTimeout(tryAutoStart,1000);
+window.addEventListener('load',()=>setTimeout(tryAutoStart,500));
+['pointerdown','touchstart','keydown'].forEach(ev=>{
+  window.addEventListener(ev,tryAutoStart,{passive:true});
+});
+setInterval(syncSoundUI,1200);
+syncSoundUI();
+
+/* =====================================================
+   AS PERGUNTAS DE CADA CARTA
+   (dois conjuntos de 25 — um para cada carta)
+   ===================================================== */
+const POOLS={
+  jardineiro:[
+  {e:'🌓', t:`Quando foi a última vez que você perguntou a si mesmo(a) "como eu estou de verdade?" — e esperou, sem pressa, pela resposta?`},
+  {e:'🗝️', t:`Existe algum sentimento que você carrega há tempo demais sem nunca ter dado a si mesmo(a) permissão de senti-lo por completo?`},
+  {e:'🫀', t:`Se o seu corpo pudesse falar com você hoje, com toda a honestidade, o que ele pediria para você parar de fazer?`},
+  {e:'👑', t:`De quem você busca aprovação para se sentir suficiente — e por que a sua própria aprovação ainda não te basta?`},
+  {e:'🍂', t:`Quais partes de você foram ficando pelo caminho enquanto você cuidava da vida de todo mundo?`},
+  {e:'🕊️', t:`O que você faria amanhã se soubesse, com certeza absoluta, que ninguém iria julgar nenhuma das suas escolhas?`},
+  {e:'🚪', t:`Existe algum "não" que você disse — ou que deveria ter dito — e ainda carrega culpa por isso? Como seria se perdoar por se proteger?`},
+  {e:'🌓', t:`Quando você olha no espelho por mais de um minuto, quem é a pessoa que você encontra do outro lado do vidro?`},
+  {e:'🌫️', t:`Qual dor você normalizou tanto com o passar do tempo que já esqueceu que ela ainda existe dentro de você?`},
+  {e:'⚖️', t:`Se o seu cansaço pudesse ser pesado numa balança, de quem seriam os pedaços que o compõem?`},
+  {e:'🤲', t:`Você ama as pessoas do jeito que elas precisam — ou do jeito que você precisaria ser amado(a)?`},
+  {e:'🌱', t:`Quem é você quando para de fazer, de ajudar, de resolver, de aparecer? O que sobra de você no silêncio?`},
+  {e:'🤐', t:`Quais silêncios você mantém por medo de machucar alguém — e quanto esses silêncios já custaram a você?`},
+  {e:'🎁', t:`Se você pudesse ouvir hoje exatamente aquilo que precisa ouvir, o que seria dito para você — e por quem?`},
+  {e:'🕯️', t:`Existe alguma memória que ainda espera um perdão que só você pode oferecer a si mesmo(a)?`},
+  {e:'✉️', t:`Se a sua infância pudesse escrever uma carta para o seu hoje, o que ela diria sobre o adulto em que você se tornou?`},
+  {e:'💗', t:`Por que ser gentil consigo mesmo(a) parece tão mais difícil do que ser gentil com qualquer outra pessoa?`},
+  {e:'⏳', t:`O que você está adiando esperando "o momento certo" — e se o momento certo fosse justamente agora?`},
+  {e:'🌙', t:`Que versão antiga de você ainda espera ser lembrada, abraçada ou libertada?`},
+  {e:'🍃', t:`Você está em paz — ou apenas se acostumou a conviver com aquilo que te machuca?`},
+  {e:'🌤️', t:`Se ninguém dependesse de você por vinte e quatro horas, o que você faria — e por que isso parece tão difícil de imaginar?`},
+  {e:'🎒', t:`Qual expectativa dos outros você carrega nas costas como se fosse um desejo genuinamente seu?`},
+  {e:'🔮', t:`O que te faz sentir que você é suficiente exatamente como é — e por que você esquece disso com tanta facilidade?`},
+  {e:'🎈', t:`Quando foi a última vez que você fez algo simplesmente porque te deixava feliz — sem propósito, sem função, sem testemunha?`},
+  {e:'🌸', t:`Se hoje fosse o primeiro dia da sua primavera, o que ainda impediria você de começar a florescer?`}
+  ],
+  espelho:[
+  {e:'🌓', t:`Quando você olha para o próprio espelho hoje, o que você sente ao encontrar o seu olhar — e o que você gostaria de sentir?`},
+  {e:'🎭', t:`Existe alguma "versão de você" criada pelos outros que dói quando você a escuta? O que essa versão deixa de fora?`},
+  {e:'🌧️', t:`Você já sorriu só para não preocupar alguém? O que aconteceu com o sentimento que ficou guardado por trás do sorriso?`},
+  {e:'🕯️', t:`Que parte de você espera, em silêncio, ser vista de verdade por alguém — e por que ainda não foi você quem a viu primeiro?`},
+  {e:'👥', t:`Quando alguém te descreve, você se reconhece nessa descrição? O que sempre falta nela?`},
+  {e:'🏷️', t:`Qual rótulo que lhe deram um dia ainda ecoa dentro de você, mesmo depois de você já ter provado que ele não é verdade?`},
+  {e:'⚖️', t:`Você costuma se julgar com mais dureza do que julgaria alguém que você ama? Por que a balança é tão diferente?`},
+  {e:'🌍', t:`O que você faria amanhã se soubesse que, onde quer que fosse, ninguém teria uma opinião formada sobre você?`},
+  {e:'🩹', t:`Existe algo em você que chama de "defeito", mas que talvez seja apenas uma ferida antiga pedindo cuidado?`},
+  {e:'🎨', t:`Quando foi a última vez que você mudou algo em si — um gesto, uma opinião, um sonho — só para se encaixar no reflexo que os outros esperavam ver?`},
+  {e:'🌙', t:`Quem é você quando ninguém está olhando? O que permanece de você quando a plateia vai embora?`},
+  {e:'🧩', t:`Você consegue errar sem transformar o erro em identidade? O que te ajuda — ou impede — de deixar o erro ser apenas uma fase?`},
+  {e:'📫', t:`Qual opinião sobre você você gostaria de poder devolver, com carinho e sem raiva, a quem a criou?`},
+  {e:'🌬️', t:`Se o seu espelho pudesse conversar com você por um minuto, o que ele escolheria te lembrar hoje?`},
+  {e:'🔎', t:`Existe alguém cujo olhar sobre você você respeita sem se perder nele? O que torna esse olhar diferente dos outros?`},
+  {e:'🌾', t:`O que você tem coragem de ver em si mesmo(a) hoje, mesmo sabendo que ver dói mais do que fingir que não existe?`},
+  {e:'🌱', t:`Como seria tratar uma das suas imperfeições como companheira de caminho — e não como desculpa para parar de tentar?`},
+  {e:'💢', t:`Quando você ouve uma crítica, o que dói mais: a palavra de hoje — ou o eco de outras palavras antigas que ela acordou?`},
+  {e:'🏡', t:`Existe, dentro de você, um lugar onde possa conversar consigo sem precisar vencer a discussão? Como seria construí-lo?`},
+  {e:'❓', t:`Qual pergunta honesta você evita fazer a si mesmo(a)? O que a torna tão incômoda — e o que ela tentaria te mostrar?`},
+  {e:'🧳', t:`Se você pudesse fugir por um dia de todas as opiniões, julgamentos e expectativas sobre você, para onde iria — e quem encontraria lá?`},
+  {e:'🔑', t:`Que atitude sua, quando ninguém está olhando, você gostaria de multiplicar na sua vida?`},
+  {e:'🤝', t:`Você já confundiu ser compreendido(a) com ser aceito(a)? Como separar as duas coisas na sua história?`},
+  {e:'🌊', t:`O que ajuda você a lembrar que é maior do que qualquer percepção que os outros conseguem construir sobre você?`},
+  {e:'🌅', t:`Hoje, o que você escolheria cuidar primeiro: a imagem que os outros têm de você — ou a relação que você tem consigo mesmo(a)? Por quê?`}
+  ],
+  versao:[
+  {e:'🎭', t:`Quantas versões de você circulam pela sua semana — e alguma delas já virou um personagem que você não escolheu interpretar?`},
+  {e:'🌱', t:`Se a versão de você que ainda não nasceu pudesse falar hoje, o que ela pediria com mais urgência: coragem, descanso ou perdão?`},
+  {e:'👥', t:`De quem você mais espera aprovação — e o que você já deixou de ser para continuar recebendo essa aprovação?`},
+  {e:'🌓', t:`Quando você se olha no espelho sem pressa, você encontra a pessoa que você é — ou a que você aprendeu a ser para agradar?`},
+  {e:'🎨', t:`Que parte de você foi editada tantas vezes para caber nas expectativas dos outros que você já não lembra como ela era no original?`},
+  {e:'⏳', t:`Que decisão importante você continua adiando "para depois" — e quantos "depois" já passaram desde a primeira promessa?`},
+  {e:'🚪', t:`Existe alguém cuja permissão você ainda espera para viver do seu próprio jeito? Quem você seria se parasse de esperar?`},
+  {e:'💭', t:`Quando você diz "estou bem" sem estar, qual verdade fica presa na garganta esperando a próxima oportunidade?`},
+  {e:'⚖️', t:`Você tem mudado mais por desejo de crescer ou por medo de ser insuficiente? Como você reconhece a diferença dentro de si?`},
+  {e:'🤍', t:`Que versão antiga de você merece um agradecimento — mesmo tendo sido construída apenas para sobreviver?`},
+  {e:'🔑', t:`Qual pequena atitude sua, tomada quando ninguém está olhando, mais revela quem você está escolhendo se tornar?`},
+  {e:'🌧️', t:`Que crítica antiga ainda ecoa em você como um veredito final — e o que ela deixaria de significar se você respondesse com vida, em vez de defesa?`},
+  {e:'🌤️', t:`O que aconteceria de bom se você permitisse que as pessoas vissem uma versão sua um pouco menos conveniente — e um pouco mais verdadeira?`},
+  {e:'🕰️', t:`Se cinco minutos de desânimo já te convenceram a desistir de algo grande antes, como você pode proteger os próximos cinco anos desse padrão?`},
+  {e:'🌟', t:`O que você faria nesta semana se soubesse que ninguém ia comparar o seu passo com o passo dos outros?`},
+  {e:'🧭', t:`Quem está no comando da sua identidade hoje: as suas escolhas, as suas feridas ou as expectativas que você absorveu sem perceber?`},
+  {e:'💛', t:`Que qualidade sua foi elogiada uma única vez e nunca mais cultivada — e por que você a deixou esquecida em vez de regá-la?`},
+  {e:'🍂', t:`Que papel interpretado por você já custou caro demais: sono, saúde, paz ou relacionamentos verdadeiros?`},
+  {e:'🌊', t:`Se ninguém nunca mais elogiasse nada do que você faz, o que você continuaria fazendo mesmo assim? O que essa resposta revela sobre você?`},
+  {e:'🕊️', t:`O que precisa ser enterrado — um medo, um rótulo, uma culpa — para que a sua próxima versão consiga respirar?`},
+  {e:'🌾', t:`Você permite-se mudar de opinião sem se acusar de inconstância — ou trata cada mudança como mais uma prova de que "nunca foi suficiente"?`},
+  {e:'🎁', t:`Que presente a sua versão futura agradeceria você começar hoje — mesmo com medo, mesmo imperfeito, mesmo sem garantias?`},
+  {e:'🫀', t:`Onde o seu corpo sente o peso de viver interpretando personagens: nos ombros, no peito, no estômago, no sono? O que ele tentaria te dizer?`},
+  {e:'✨', t:`Que capítulo da sua história você gostaria de escrever diferente — não apagando o passado, mas escolhendo de forma corajosa o que vem agora?`},
+  {e:'🌅', t:`Se a sua transformação dependesse de uma única decisão que você pode tomar hoje, qual seria ela — e o que ainda a trata como grande demais para começar?`}
+  ]
+};
+const POOL_LABELS={jardineiro:'da Carta do Jardineiro 🌹',espelho:'da Carta do Espelho 🌓',versao:'da Carta da Nova Versão 🌱'};
+const decks={},deckPos={};
+Object.keys(POOLS).forEach(k=>{decks[k]=shuffle([...POOLS[k].keys()]);deckPos[k]=0;});
+let currentPool='jardineiro';
+function nextQuestion(pool){
+  const P=POOLS[pool];
+  if(deckPos[pool]>=decks[pool].length){ decks[pool]=shuffle([...P.keys()]); deckPos[pool]=0; }
+  return P[decks[pool][deckPos[pool]++]];
+}
+
+/* =====================================================
+   RESPOSTAS DE ACOLHIMENTO (por sentimento)
+   ===================================================== */
+const TAGS={
+  negative:'🌧️ Chuva suave — o seu texto carrega sensibilidade e peso, e ambos são legítimos',
+  positive:'☀️ Luz de manhã — algo bom floresceu entre as suas palavras',
+  neutral:'🌫️ Névoa pensativa — uma verdade entre linhas, nem luz nem sombra'
+};
+
+const RESPONSES={
+  negative:{
+    acolhimento:[
+      `O que você escreveu carrega peso — e aqui não existe resposta errada nem sentimento proibido. Dar nome àquilo que dói é uma das formas mais corajosas de cuidado que existem. Muita gente passa a vida inteira carregando em silêncio o que você acabou de transformar em palavras. Isso não é fraqueza: é flor nascendo em pleno inverno.`,
+      `Li cada linha com muito cuidado. Os sentimentos difíceis são como raízes: ficam escondidas, mas sustentam tudo o que aparece por cima. O simples fato de você ter escrito mostra que algo em você pediu para ser visto — e tudo o que é visto com gentileza começa, devagar e para sempre, a se transformar.`,
+      `O que ficou no seu texto tem peso, tem história e tem razão de ser. Nada do que você sente é exagero: você sente por tudo o que viveu, não por defeito seu. Este é um lugar seguro — aqui, a sua tristeza não precisa parecer forte, bonita ou conveniente. Ela pode simplesmente existir, e ainda assim ser acolhida.`
+    ],
+    evolucao:[
+      `Nomear a dor já é cuidado — você acabou de dar um passo que muita gente evita a vida inteira. Repita isso sempre que o peso voltar.`,
+      `Faça hoje um gesto mínimo de autocuidado: um copo de água bebido devagar, um minuto de respiração funda, uma janela aberta para o céu. Pequeno demais para falhar.`,
+      `Escolha uma pessoa de confiança e divida um pedaço do que escreveu. Peso dividido quase nunca continua com o mesmo tamanho.`,
+      `Permita-se sentir sem precisar resolver: nem todo sentimento exige solução imediata — alguns só pedem companhia.`,
+      `Escreva um pouco mais amanhã, ainda que uma linha. O que é acompanhado muda de forma; o que é ignorado apenas muda de lugar.`
+    ],
+    olhares:[
+      `De onde vem exatamente esse peso? Às vezes o que dói hoje tem um endereço mais antigo do que parece.`,
+      `Você cuida de quem mais — e quem tem cuidado de você? Repare se existe alguém esperando, sem saber, que você peça ajuda.`,
+      `Observe como você fala consigo mesmo(a) quando erra. Troque, por uma semana, "eu sou fraco(a)" por "eu estou atravessando algo difícil".`,
+      `Onde estão os seus limites? O que você aceita calado(a) — e até onde essa aceitação silenciosa já te levou?`,
+      `Sono, corpo, apetite, respiração: sentimentos pesados quase sempre moram no corpo antes de morar nas palavras. Que tal escutá-lo hoje?`
+    ],
+    final:[
+      `Uma coisa que costuma deixar qualquer um perplexo: a parte de você que chora é a mesma que impede você de se perder. Ela não veio para atrapalhar — veio para te salvar do único jeito que a dor sabe fazer.`,
+      `Talvez o mais estranho de tudo seja isto: o que você chama de "não estou bem" é, na verdade, o seu corpo lutando para continuar inteiro. Nada em você está quebrado — está apenas pedindo socorro com a voz que sobrou.`,
+      `Quem escreve a própria tristeza deixa de ser apenas vítima dela e passa a ser testemunha. E testemunhas, um dia, escolhem o final da história. A sua ainda está sendo escrita.`
+    ]
+  },
+  positive:{
+    acolhimento:[
+      `Que presente é ler o que você escreveu! Há luz nas suas palavras — e luz escrita vira semente. Não é todo mundo que consegue descrever o próprio bem-estar; muita gente sente coisas boas e deixa passar sem registrar. Você colheu o momento. Isso é inteligência emocional em flor.`,
+      `Li o seu texto e ele chegou quente. Alegria escrita é alegria memorizada duas vezes: uma pelo coração, outra pela mão. O que você fez hoje cria um mapa do que te faz bem — e mapas assim, nos dias difíceis, valem ouro.`,
+      `O que você descreveu tem brilho de coisa verdadeira. Alegria verdadeira não precisa ser grande, perfeita ou constante para ser legítima — a sua já é. Que bom que você parou para perceber: felicidade percebida é felicidade duplicada.`
+    ],
+    evolucao:[
+      `Registre o que te trouxe esse sentimento. Repetir pequenas alegrias é o segredo mais subestimado do bem-estar duradouro.`,
+      `Compartilhe essa leveza com alguém hoje — emoção boa dividida planta o mesmo jardim em outro peito.`,
+      `Crie um "diário da primavera": uma linha por dia sobre algo bom, por menor que seja. Em um mês, você terá um antídoto pessoal para os invernos.`,
+      `Perceba se você permite viver essa alegria por completo, ou se alguma voz interna acha que você não merece. Merecer alegria não exige justificativa.`,
+      `Transforme sensação em hábito: escolha um detalhe do que te fez bem e agende-o de novo para esta semana.`
+    ],
+    olhares:[
+      `Prepare um kit para os dias cinzas: o que te sustentaria se essa luz descansasse por uns dias? Escolha hoje duas respostas e guarde-as.`,
+      `Repare se a sua alegria depende só de fatores externos — pessoa, resultado, aprovação. Cultivar também uma fonte interna deixa tudo mais firme.`,
+      `Honestidade delicada: existe alguma tristeza escondida atrás dessa luz? As duas podem coexistir sem que uma apague a outra.`,
+      `Você se dá crédito pelo que construiu — ou atribui tudo à sorte? Reconhecer a própria mão nessa alegria faz com que ela se repita.`,
+      `Deixe a alegria simples, sem obrigação de rendimento. Nem todo florescer precisa virar fruto: existir já é suficiente.`
+    ],
+    final:[
+      `Uma curiosidade que costuma perplexar: a felicidade raramente é aquilo que perseguimos — quase sempre é o que sobra quando paramos de nos perseguir. O seu texto parece exatamente isso: uma pausa em que você deixou de correr.`,
+      `A alegria que você escreveu não é o destino chegando — é a estrada reconhecendo o seu passo. Continue assim e vai perceber que o sol nunca esteve ausente; só esperava que você olhasse para cima.`,
+      `Existe uma magia discreta no que você fez: quem registra a própria luz descobre, com o tempo, que ela responde quando chamada. Guarde bem o nome dela.`
+    ]
+  },
+  neutral:{
+    acolhimento:[
+      `O seu texto chegou em silêncio — nem claro, nem escuro, apenas verdadeiro. E existe muita honestidade nesse meio-termo. Nem tudo na vida precisa de cores fortes para ser importante: os dias nublados são os que mais ensinam sobre o céu. Aqui, o que você escreveu tem valor justamente por não estar performando sentimento nenhum.`,
+      `Li aquilo que você trouxe com atenção. Uma escrita neutra muitas vezes é o sinal de que algo se processa em silêncio dentro de você — como sementes sob a terra: ninguém vê nada acontecendo, mas tudo está sendo preparado. Este momento é mais profundo do que parece.`,
+      `O que você escreveu não grita, não chora, não celebra — apenas existe. E isso é raro. Vivemos um tempo em que todo mundo precisa parecer estar em algum extremo. Você escolheu a verdade do meio. E a verdade do meio é onde moram as boas perguntas.`
+    ],
+    evolucao:[
+      `Use a calma de hoje para olhar o que as emoções fortes normalmente atrapalham: uma decisão pendente, uma conversa adiada, um desejo ainda sem nome.`,
+      `Escreva uma linha por dia sobre o seu estado. O neutro, registrado em sequência, revela padrões que o caos costuma esconder.`,
+      `Experimente variar o cenário: uma caminhada nova, uma música diferente, um café em outro lugar. A névoa às vezes se dissolve com um vento mínimo.`,
+      `Pergunte a alguém próximo: "você me sente diferente ultimamente?" Os outros percebem a nossa estação do meio antes de nós.`,
+      `Reserve dez minutos sem telas hoje. O silêncio externo ajuda a decifrar o silêncio interno.`
+    ],
+    olhares:[
+      `Neutralidade prolongada às vezes é cansaço mascarado. Cheque sono, descanso e prazer: o seu corpo está apenas funcionando ou realmente vivendo?`,
+      `Existe algo que você deixou de esperar da vida para se proteger da decepção? O neutro costuma guardar sonhos embrulhados para não sofrer.`,
+      `Repare no que ainda te faz sentir algo — pequeno, rápido, quase invisível. Siga esses fios: eles levam ao que você realmente quer.`,
+      `Sentir quase nada não é falta de sinal: às vezes é sinal de transição. Estações do meio são desconfortáveis, mas nenhuma estação fica.`,
+      `Que parte da sua vida está no "piloto automático"? O neutro mora onde a intenção ainda não foi convidada a entrar.`
+    ],
+    final:[
+      `Deixo isto para te acompanhar: nem toda flor brota com estrondo. Algumas passam semanas inteiras sendo apenas uma promessa sob a terra — e ninguém, olhando de fora, diria que ali dentro já começou tudo.`,
+      `Uma verdade incômoda e linda: quem sente pouco com frequência não é menos sensível — é mais contido. E a contenção, quando finalmente se abre, abre inteira. Talvez você não esteja em falta. Talvez esteja em pausa.`,
+      `Guarde esta perplexidade: o neutro de hoje é o solo do amanhã. Ninguém aplaude solo — mas toda flor que você já admirou na vida começou exatamente assim: muda, escura e cheia de decisão.`
+    ]
+  }
+};
+
+/* ---------- linhas de emoção detectada ---------- */
+const EMO_GROUPS=[
+  {w:['cansado','cansada','cansaco','esgotado','esgotada','exausto','exausta','sobrecarregado','sobrecarregada','burnout','sem energia'],
+   line:`Enquanto lia, reparei em um fio de cansaço nas suas palavras. Cansaço emocional não se cura só com sono: ele pede que você devolva ao mundo alguns dos pesos que nunca foram seus para carregar. Que tal começar por um pequeno "não" esta semana?`},
+  {w:['sozinho','sozinha','solidao','ninguem','abandonado','abandonada','vazio','vazia'],
+   line:`Notei um quê de solidão entre as suas linhas. Solidão raramente significa que ninguém se importa — quase sempre significa que ainda há portas fechadas por dentro. Um sinal, um "oi", um desabafo curto podem ser o começo da primavera em um dia comum.`},
+  {w:['medo','medos','ansiedade','ansioso','ansiosa','panico','angustia','preocupado','preocupada','inseguranca','inseguro','insegura','tenso','tensao'],
+   line:`Senti um fio de medo ou ansiedade no que você trouxe. O medo é o corpo protegendo algo que ele considera precioso. A pergunta que transforma não é "como parar de sentir isso" — é: "o que este medo está tentando defender?"`},
+  {w:['triste','tristes','tristeza','chorei','chorar','choro','chora','lagrima','lagrimas','dor','doi','machucou','machuca','sofri','sofrer','magoa','desanimo'],
+   line:`Sinto a tristeza presente nas suas palavras — e ela é bem-vinda aqui. Tristeza é o coração honrando aquilo que teve valor. Ninguém sente falta do que não amou: a sua dor é, também, uma prova do seu amor.`},
+  {w:['grato','grata','gratidao','agradecido','agradecida'],
+   line:`Há gratidão no que você escreveu — e gratidão é uma das raras coisas que multiplicam cada vez que são nomeadas. Registrá-la por escrito foi um presente que você deu a si mesmo(a).`},
+  {w:['feliz','felicidade','alegria','alegre','amei','adoro','sorriso','leveza','esperanca','amor','alivio'],
+   line:`Há afeto e leveza nas suas linhas, e afeto escrito é afeto vivido duas vezes. Você parece entender que amar bem começa por não se esquecer de si.`}
+];
+const REGEX_EMO=EMO_GROUPS.map(g=>({line:g.line, re:new RegExp('\\b('+g.w.join('|')+')\\b')}));
+
+/* ---------- léxico de sentimentos (normalizado, sem acentos) ---------- */
+const POS=['feliz','felicidade','alegria','alegre','grato','grata','gratidao','paz','calmo','calma','tranquilo','tranquila','tranquilidade','serenidade','sereno','serena','esperanca','esperancoso','amor','amei','amo','ama','gostei','adorei','leve','leveza','levidade','otimo','otima','lindo','linda','bonito','bonita','maravilhoso','maravilhosa','motivado','motivada','motivacao','inspirado','inspirada','inspiracao','energia','coragem','aliviado','aliviada','alivio','sorri','sorrir','sorriso','positivo','positiva','conforto','confortado','acolhido','acolhida','compreendido','compreendida','renovado','renovada','empolgado','empolgada','animado','animada','gratificante','plenitude','pleno','plena','forca','bom','boa','bem','melhor','agradecido','agradecida','orgulho','orgulhoso','orgulhosa','conquista','realizado','realizada','descansado','descansada','carinho','abraco','florescendo','florecer','brilho'];
+const NEG=['triste','tristes','tristeza','dor','dores','doer','doi','machucou','machuca','machucado','machucada','machucar','ferido','ferida','medo','medos','ansiedade','ansioso','ansiosa','angustia','angustiado','angustiada','vazio','vazia','cansado','cansada','cansaco','esgotado','esgotada','exausto','exausta','burnout','sobrecarregado','sobrecarregada','oprimido','oprimida','sozinho','sozinha','solidao','abandonado','abandonada','abandono','dificil','dificeis','pesado','pesada','peso','chorar','chorei','chorando','choro','lagrima','lagrimas','desanimo','desanimado','desanimada','desespero','desesperado','desesperada','confuso','confusa','confusao','perdido','perdida','culpa','culpado','culpada','raiva','irritado','irritada','odio','frustrado','frustrada','frustracao','saudade','sofrer','sofri','sofrendo','sofrimento','arrependimento','arrependido','magoa','magoado','magoada','deprimido','deprimida','depressao','inseguranca','inseguro','insegura','panico','preocupado','preocupada','preocupacao','fracasso','fracassado','fracassada','falta','dificuldade','dificuldades','pior','pessimo','pessima','horrivel','terrivel','ninguem','nada','paralisado','paralisada','travado','travada','sufocado','sufocada','sumir','desaparecer','perda','sozinha'];
+const STRONG=new Set(['chorei','chorar','desespero','angustia','panico','esgotado','esgotada','sobrecarregado','sobrecarregada','deprimido','deprimida','depressao','burnout','dor','saudade','sofri','sofrer','feliz','felicidade','alegria','amor','amei','gratidao','magoa','tristeza']);
+const NEGFLIP=['nao','nem','nunca','jamais','sem','nenhum','nenhuma'];
+const STOP=new Set(['para','pelo','pela','como','mais','menos','todos','todas','isso','esse','essa','aquilo','quando','porque','muito','muita','muitos','muitas','minha','meu','minhas','meus','sobre','tudo','seria','estou','estava','fiquei','fazer','coisa','coisas','parece','pareceu','sempre','nunca','tambem','talvez','hoje','agora','aqui','assim','entao','porem','desse','dessa','nesse','nessa','depois','antes','mesmo','pergunta','sentir','senti','sinto','ficou','dizer','disse','vezes','outro','outra','outros','outras','ainda','quero','queria','poderia','posso','consigo','algum','alguma','alguns','algumas','pessoa','pessoas','nosso','nossa','cada','apenas','somente','tal','tipo','coisa']);
+
+function normalizeText(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+          .replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function detectEmotion(norm){
+  for(const g of REGEX_EMO){ if(g.re.test(norm)) return g.line; }
+  return null;
+}
+function echoWords(norm){
+  const toks=norm.split(' ').filter(w=>w.length>=6 && !STOP.has(w) && !POS.includes(w) && !NEG.includes(w));
+  return [...new Set(toks)].slice(0,2);
+}
+
+function analyze(text){
+  const norm=normalizeText(text);
+  const toks=norm.split(' ');
+  let pos=0, neg=0;
+  function count(list,valence){
+    for(let i=0;i<toks.length;i++){
+      const w=toks[i];
+      if(list.includes(w)){
+        const prev=toks.slice(Math.max(0,i-2),i);
+        const flip=prev.some(p=>NEGFLIP.includes(p));
+        const weight=STRONG.has(w)?2:1;
+        if(flip){ if(valence>0) neg+=1; else pos+=1; }
+        else{ if(valence>0) pos+=weight; else neg+=weight; }
+      }
+    }
+  }
+  count(POS,1); count(NEG,-1);
+  let kind='neutral';
+  if(neg>pos) kind='negative';
+  else if(pos>neg) kind='positive';
+  const D=RESPONSES[kind];
+  return {
+    kind,
+    tag:TAGS[kind],
+    acolh:pick(D.acolhimento),
+    evolucao:pickSome(D.evolucao,2),
+    olhares:pickSome(D.olhares,2),
+    final:pick(D.final),
+    emotion:detectEmotion(norm),
+    echo:echoWords(norm)
+  };
+}
+
+/* =====================================================
+   FLUXO DOS MODAIS
+   ===================================================== */
+const qOverlay=$('#questionOverlay'), fOverlay=$('#feelingOverlay');
+let currentQuestion=null;
+
+function openOverlay(o){
+  qOverlay.classList.remove('open'); fOverlay.classList.remove('open');
+  o.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAll(){
+  qOverlay.classList.remove('open'); fOverlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function openQuestion(pool){
+  if(pool) currentPool=pool;
+  currentQuestion=nextQuestion(currentPool);
+  $('#qEmoji').textContent=currentQuestion.e;
+  $('#qText').textContent=currentQuestion.t;
+  openOverlay(qOverlay);
+}
+
+document.querySelectorAll('.ask-btn').forEach(b=>{
+  b.addEventListener('click',()=>openQuestion(b.dataset.pool));
+});
+
+/* fechar a pergunta => abrir caixa de texto do sentimento */
+function openFeeling(){
+  $('#feelingInput').value='';
+  $('#charCount').textContent='0';
+  $('#sendBtn').disabled=true;
+  openOverlay(fOverlay);
+  setTimeout(()=>$('#feelingInput').focus(),350);
+}
+$('#reflectBtn').addEventListener('click',openFeeling);
+$('#qClose').addEventListener('click',openFeeling);
+qOverlay.addEventListener('click',ev=>{ if(ev.target===qOverlay) openFeeling(); });
+
+$('#fClose').addEventListener('click',closeAll);
+fOverlay.addEventListener('click',ev=>{ if(ev.target===fOverlay) closeAll(); });
+$('#backBtn').addEventListener('click',()=>{ if(currentQuestion) openOverlay(qOverlay); });
+
+document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape') return;
+  if(qOverlay.classList.contains('open')) openFeeling();
+  else if(fOverlay.classList.contains('open')) closeAll();
+});
+
+const input=$('#feelingInput');
+input.addEventListener('input',()=>{
+  const n=input.value.trim().length;
+  $('#charCount').textContent=input.value.length;
+  $('#sendBtn').disabled=n<3;
+});
+
+/* enviar => análise de sentimento + resposta de acolhimento */
+$('#sendBtn').addEventListener('click',()=>{
+  const raw=input.value.trim();
+  if(raw.length<3){
+    input.classList.add('shake');
+    setTimeout(()=>input.classList.remove('shake'),500);
+    return;
+  }
+  const res=analyze(raw);
+  const answered=currentQuestion;
+  closeAll();
+  showResponse(res,raw,answered);
+  addFlower(res.kind);
+});
+
+/* ---------- cartão de resposta ---------- */
+function showResponse(res,raw,q){
+  const kindClass=res.kind==='negative'?'neg':res.kind==='positive'?'pos':'neu';
+  const sec=(i,inner)=>'<div class="stagger" style="--i:'+i+'">'+inner+'</div>';
+  const lis=a=>a.map(x=>'<li>'+x+'</li>').join('');
+  const echoHtml=res.echo.length
+    ? '<p class="echo-note">Reparei especialmente nas palavras “'+res.echo.map(esc).join('”, “')+'” — elas dizem muito sobre o lugar de onde você escreve.</p>'
+    : '';
+  const emoHtml=res.emotion ? '<p class="emotion-note">🌿 '+res.emotion+'</p>' : '';
+
+  const card=document.createElement('div');
+  card.className='response-card '+kindClass;
+  card.innerHTML=
+    sec(0,'<span class="tag">'+res.tag+'</span>')+
+    sec(1,'<div class="your-words">“'+esc(raw)+'”</div>'+
+        '<p class="q-ref">Reflexão plantada pela pergunta '+POOL_LABELS[currentPool]+': <em>“'+esc(q.t)+'”</em> '+q.e+'</p>')+
+    sec(2,'<h4 class="section-h">🫂 Acolhimento</h4><p class="body-p">'+res.acolh+'</p>'+emoHtml+echoHtml)+
+    sec(3,'<h4 class="section-h">🌱 Pontos de evolução sentimental</h4><ul>'+lis(res.evolucao)+'</ul>')+
+    sec(4,'<h4 class="section-h">🔍 Pontos para se olhar com carinho</h4><ul>'+lis(res.olhares)+'</ul>')+
+    sec(5,'<div class="final-quote">✨ '+res.final+'</div>')+
+    sec(6,'<p class="ask-more">Deseja visualizar mais uma pergunta? 🌼</p>'+
+         '<div class="resp-actions">'+
+           '<button class="btn btn-primary js-again">🌸 Sim, quero mais uma pergunta</button>'+
+           '<button class="btn btn-ghost js-home">Não, voltar ao início 🌿</button>'+
+         '</div>');
+
+  $('#responses').appendChild(card);
+  $('#responsesArea').style.display='block';
+
+  card.querySelector('.js-again').addEventListener('click',()=>{
+    openQuestion(currentPool);
+  });
+  card.querySelector('.js-home').addEventListener('click',()=>{
+    location.hash='#/';
+  });
+  setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),150);
+}
+
+/* ---------- jardim de flores ---------- */
+let flowerCount=0;
+function addFlower(kind){
+  const sets={negative:['🌷','🌸','🌺'],positive:['🌻','🌼','🌷'],neutral:['🌼','🍀','🌸']};
+  const s=document.createElement('span');
+  s.className='flower';
+  s.textContent=pick(sets[kind]);
+  $('#flowers').appendChild(s);
+  flowerCount++;
+  $('#gardenMsg').textContent = flowerCount===1
+    ? 'sua primeira flor brotou! Que ela seja a primeira de muitas 🌷'
+    : 'você já plantou '+flowerCount+' flores de reflexão — que jardim bonito está nascendo 🌷';
+}
+
+/* =====================================================
+   ROTEADOR — cada carta é uma página própria
+   (#/ início · #/jardineiro · #/espelho · #/versao)
+   ===================================================== */
+const VIEW_TITLES={
+  home:'Cartas para o seu coração 💌',
+  jardineiro:'A Carta do Jardineiro 🌹 — Cartas para o seu coração',
+  espelho:'A Carta do Espelho 🌓 — Cartas para o seu coração',
+  versao:'A Carta da Nova Versão 🌱 — Cartas para o seu coração'
+};
+const gardenWrapEl=$('#gardenWrap');
+function routeFromHash(){
+  const h=(location.hash||'').replace(/^#\/?/,'');
+  return VIEW_TITLES[h]?h:'home';
+}
+function renderRoute(){
+  const r=routeFromHash();
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.dataset.route===r));
+  document.title=VIEW_TITLES[r];
+  if(r==='home'){
+    gardenWrapEl.style.display='none';
+  }else{
+    const slot=document.querySelector('#view-'+r+' .garden-slot');
+    if(slot && gardenWrapEl.parentElement!==slot) slot.appendChild(gardenWrapEl);
+    gardenWrapEl.style.display='';
+  }
+  /* troca de página volta ao topo na hora, como uma página nova */
+  const prev=document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior='auto';
+  window.scrollTo(0,0);
+  document.documentElement.style.scrollBehavior=prev;
+}
+window.addEventListener('hashchange',renderRoute);
+renderRoute();
+
+/* =====================================================
+   CONTADORES — quantas pessoas visitaram e quantos corações
+   (contador global via Abacus; se estiver offline,
+    cai para uma contagem local no navegador)
+   ===================================================== */
+const COUNTER_NS='cartas-que-florecem-v3';
+function abacusUrl(action,key){ return 'https://abacus.jasoncameron.dev/'+action+'/'+COUNTER_NS+'/'+key; }
+async function abacus(action,key){
+  try{
+    const r=await fetch(abacusUrl(action,key),{cache:'no-store'});
+    if(r.status===404) return 0; /* chave ainda não existe — nada contado ainda */
+    if(!r.ok) return null;
+    const j=await r.json();
+    return Number.isFinite(j.value)?j.value:null;
+  }catch(e){ return null; }
+}
+function fmtNum(n){ return n>=1000 ? n.toLocaleString('pt-BR') : String(n); }
+
+const viewEl=$('#viewCount'), heartEl=$('#heartCount'), likeBtnEl=$('#likeBtn');
+let hearted=false;
+try{ hearted=localStorage.getItem('cf_hearted')==='1'; }catch(e){}
+
+async function loadCounters(){
+  let views=null, hearts=null;
+  let counted=false;
+  try{ counted=sessionStorage.getItem('cf_counted')==='1'; }catch(e){}
+  if(counted){ views=await abacus('get','views'); }
+  else{
+    views=await abacus('hit','views');
+    if(views!=null){ try{ sessionStorage.setItem('cf_counted','1'); }catch(e){} }
+  }
+  hearts=await abacus('get','hearts');
+  /* fallback local quando a API não responde (modo offline) */
+  if(views==null){
+    try{
+      views=Number(localStorage.getItem('cf_local_views')||0)+(counted?0:1);
+      localStorage.setItem('cf_local_views',String(views));
+    }catch(e){ views=1; }
+  }
+  if(hearts==null){
+    try{ hearts=Number(localStorage.getItem('cf_local_hearts')||0)+(hearted?1:0); }
+    catch(e){ hearts=hearted?1:0; }
+  }
+  viewEl.textContent=fmtNum(views);
+  const vw=$('#viewWord'); if(vw) vw.textContent=(views===1?'pessoa':'pessoas');
+  heartEl.textContent=fmtNum(hearts);
+  updateLikeUI();
+}
+function updateLikeUI(){
+  if(!hearted) return;
+  likeBtnEl.classList.add('liked');
+  likeBtnEl.title='seu coração já está guardado neste cantinho 🌷';
+  likeBtnEl.setAttribute('aria-label','seu coração já está guardado neste cantinho');
+}
+function heartBurst(){
+  const r=likeBtnEl.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const parts=['💗','🤍','💖','✨','💛'];
+  for(let i=0;i<9;i++){
+    const p=document.createElement('span');
+    p.className='burst';
+    p.textContent=parts[i%parts.length];
+    const ang=(Math.PI*2/9)*i+Math.random()*0.6;
+    const dist=54+Math.random()*46;
+    p.style.left=cx+'px'; p.style.top=cy+'px';
+    p.style.setProperty('--dx',(Math.cos(ang)*dist).toFixed(1)+'px');
+    p.style.setProperty('--dy',(Math.sin(ang)*dist-30).toFixed(1)+'px');
+    p.style.fontSize=(0.8+Math.random()*0.7)+'rem';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1150);
+  }
+}
+likeBtnEl.addEventListener('click',async ()=>{
+  if(hearted){ heartBurst(); return; }
+  hearted=true;
+  try{ localStorage.setItem('cf_hearted','1'); }catch(e){}
+  heartBurst();
+  /* feedback imediato: mostra o estado curtido e soma 1 enquanto a API responde */
+  updateLikeUI();
+  const cur=parseInt((heartEl.textContent||'0').replace(/\D/g,''),10)||0;
+  heartEl.textContent=fmtNum(cur+1);
+  const n=await abacus('hit','hearts');
+  if(n!=null){ heartEl.textContent=fmtNum(n); }
+  else{
+    try{
+      const m=Number(localStorage.getItem('cf_local_hearts')||0)+1;
+      localStorage.setItem('cf_local_hearts',String(m));
+      heartEl.textContent=fmtNum(m);
+    }catch(e){}
+  }
+});
+loadCounters();
+</script>
+</body>
+</html>
